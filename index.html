@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kids Learn">
-<title>Kids Touch & Learn — 8-in-1 Super App</title>
-<meta property="og:title" content="Kids Touch & Learn — 8-in-1 Super App">
-<meta property="og:description" content="A-Z, Hindi Swar, 1-10, Days, Months, Colors, Animals, Quiz aur Sticker Rewards — sab ek hi app mein!">
+<title>Kids Touch & Learn — Toddler & 8-in-1 Super App</title>
+<meta property="og:title" content="Kids Touch & Learn — Toddler & 8-in-1 Super App">
+<meta property="og:description" content="Toddler Mode (1-3 saal) + A-Z, Hindi Swar, 1-10, Days, Months, Colors, Animals & Quiz!">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap');
 
@@ -44,7 +44,7 @@
   .welcome-card {
     background: #ffffff;
     border-radius: 28px;
-    padding: 20px 16px;
+    padding: 18px 15px;
     max-width: 440px;
     width: 100%;
     text-align: center;
@@ -52,13 +52,13 @@
     border: 4px solid #fbbf24;
     margin: auto;
   }
-  .mascot-hero { font-size: 46px; line-height: 1; margin-bottom: 2px; animation: floaty 2.4s ease-in-out infinite; display: inline-block; }
+  .mascot-hero { font-size: 42px; line-height: 1; margin-bottom: 2px; animation: floaty 2.4s ease-in-out infinite; display: inline-block; }
   @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-  .welcome-title { font-size: 22px; font-weight: 800; color: #0f766e; margin: 0; line-height: 1.15; }
-  .welcome-sub { font-size: 12.5px; color: #64748b; margin: 3px 0 10px 0; }
+  .welcome-title { font-size: 21px; font-weight: 800; color: #0f766e; margin: 0; line-height: 1.15; }
+  .welcome-sub { font-size: 12px; color: #64748b; margin: 2px 0 10px 0; }
 
-  .name-row { display: flex; gap: 6px; margin-bottom: 12px; align-items: center; }
+  .name-row { display: flex; gap: 6px; margin-bottom: 10px; align-items: center; }
   .name-row input {
     flex: 1;
     min-width: 0;
@@ -77,32 +77,56 @@
     border: 2px solid #facc15;
     border-radius: 14px;
     padding: 7px 10px;
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 800;
     color: #a16207;
     white-space: nowrap;
     cursor: pointer;
   }
 
-  .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .choice-btn {
+  /* Special Toddler Banner Button */
+  .toddler-hero-btn {
+    width: 100%;
     border: none;
-    border-radius: 18px;
-    padding: 11px 8px;
+    border-radius: 20px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #f59e0b 100%);
+    box-shadow: 0 5px 0 #c2410c;
     color: #ffffff;
     font-family: inherit;
-    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.12s;
+  }
+  .toddler-hero-btn:active { transform: scale(0.96); }
+  .toddler-hero-btn .t-icon { font-size: 36px; line-height: 1; }
+  .toddler-hero-btn .t-text { text-align: left; line-height: 1.2; }
+  .toddler-hero-btn .t-title { font-size: 17px; font-weight: 800; }
+  .toddler-hero-btn .t-sub { font-size: 11.5px; opacity: 0.95; font-weight: 600; }
+
+  .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choice-btn {
+    border: none;
+    border-radius: 17px;
+    padding: 10px 8px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
     font-weight: 800;
-    line-height: 1.18;
+    line-height: 1.15;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
     transition: transform 0.12s;
   }
-  .choice-btn span.big-icon { font-size: 28px; }
-  .choice-btn small { font-size: 10.5px; opacity: 0.92; font-weight: 600; }
+  .choice-btn span.big-icon { font-size: 26px; }
+  .choice-btn small { font-size: 10px; opacity: 0.92; font-weight: 600; }
   .choice-btn:active { transform: scale(0.95); }
   .c-abc     { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 4px 0 #c2410c; }
   .c-hindi   { background: linear-gradient(135deg, #f97316, #dc2626); box-shadow: 0 4px 0 #991b1b; }
@@ -115,15 +139,15 @@
 
   #installBtn {
     display: none;
-    margin-top: 11px;
+    margin-top: 10px;
     width: 100%;
-    padding: 9px;
+    padding: 8px;
     border-radius: 14px;
     border: 2px dashed #0f766e;
     background: #f0fdfa;
     color: #0f766e;
     font-family: inherit;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 800;
     cursor: pointer;
   }
@@ -257,6 +281,88 @@
     white-space: nowrap;
   }
 
+  /* ===== 🍼 TODDLER MODE GIANT CARD ===== */
+  #toddlerArea {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .toddler-cats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+  .t-cat-btn {
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+  }
+  .t-cat-btn.active {
+    background: #f59e0b;
+    border-color: #d97706;
+    color: #ffffff;
+  }
+  .toddler-giant-card {
+    width: 100%;
+    min-height: 270px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+    border: 4px solid #f59e0b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+    transition: transform 0.18s;
+    position: relative;
+  }
+  .toddler-giant-card:active { transform: scale(0.96); }
+  .toddler-giant-card.pop { animation: giantPop 0.42s ease; }
+  @keyframes giantPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.07); }
+    100% { transform: scale(1); }
+  }
+  .t-giant-emoji { font-size: 118px; line-height: 1.05; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.12)); }
+  .t-giant-color { width: 110px; height: 110px; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.2); margin-bottom: 6px; }
+  .t-giant-en { font-size: 32px; font-weight: 800; color: #0f766e; margin-top: 6px; line-height: 1.1; }
+  .t-giant-hi { font-size: 22px; font-weight: 700; color: #ea580c; }
+  .t-tap-hint { font-size: 12.5px; color: #64748b; font-weight: 700; margin-top: 6px; }
+
+  .toddler-nav {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .t-nav-btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.18);
+  }
+  .t-nav-btn:active { transform: translateY(3px); box-shadow: none; }
+  .t-prev { background: #0284c7; }
+  .t-next { background: #16a34a; }
+
   /* ===== ANIMATED HAND GUIDE (👆) ===== */
   .show-hint .next-target::after {
     content: "👆";
@@ -270,10 +376,7 @@
     filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
     animation: handTap 0.75s ease-in-out infinite;
   }
-  @keyframes handTap {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(-4px, -7px) scale(0.92); }
-  }
+  @keyframes handTap { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-4px, -7px) scale(0.92); } }
 
   /* ===== TRACE BOARD (A-Z & 1-10) ===== */
   #traceArea { width: 100%; display: flex; flex-direction: column; align-items: center; }
@@ -316,14 +419,7 @@
     animation: pulse 0.95s infinite;
     z-index: 5;
   }
-  .trace-dot.done {
-    background: #16a34a;
-    border-color: #ffffff;
-    color: #ffffff;
-    transform: scale(0.82);
-    animation: none;
-    z-index: 2;
-  }
+  .trace-dot.done { background: #16a34a; border-color: #ffffff; color: #ffffff; transform: scale(0.82); animation: none; z-index: 2; }
 
   #countBox {
     display: none;
@@ -342,15 +438,7 @@
 
   /* ===== SPELLING TILES (Days & Months) ===== */
   #spellArea { width: 100%; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 14px 0; }
-  .letters-row {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    width: 100%;
-    padding: 8px 2px;
-  }
+  .letters-row { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 5px; width: 100%; padding: 8px 2px; }
   .letter-tile {
     flex: 1 1 0;
     max-width: 54px;
@@ -369,119 +457,42 @@
     transition: all 0.18s;
   }
   .letter-tile .step-num {
-    position: absolute;
-    top: -9px;
-    right: -4px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #cbd5e1;
-    color: #334155;
-    font-size: 11px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: absolute; top: -9px; right: -4px; width: 20px; height: 20px;
+    border-radius: 50%; background: #cbd5e1; color: #334155; font-size: 11px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
   }
   .letter-tile.next-target {
-    background: #fffbeb;
-    border: 3px solid #f59e0b;
-    color: #d97706;
-    transform: translateY(-4px) scale(1.06);
-    box-shadow: 0 6px 14px rgba(245, 158, 11, 0.32);
-    animation: pulseTile 1s infinite;
-    z-index: 3;
+    background: #fffbeb; border: 3px solid #f59e0b; color: #d97706;
+    transform: translateY(-4px) scale(1.06); box-shadow: 0 6px 14px rgba(245, 158, 11, 0.32);
+    animation: pulseTile 1s infinite; z-index: 3;
   }
   .letter-tile.next-target .step-num { background: #f59e0b; color: #fff; }
-  .letter-tile.done {
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
-    border: 2.5px solid #1e40af;
-    color: #ffffff;
-    transform: translateY(0);
-    animation: none;
-  }
+  .letter-tile.done { background: linear-gradient(135deg, #2563eb, #1d4ed8); border: 2.5px solid #1e40af; color: #ffffff; transform: translateY(0); animation: none; }
   .letter-tile.done .step-num { background: #22c55e; color: #fff; }
 
-  /* ===== DISCOVERY TAP CARDS (Hindi Swar, Colors/Shapes, Animals) ===== */
+  /* ===== DISCOVERY TAP CARDS ===== */
   #discoverArea { width: 100%; display: none; flex-direction: column; align-items: center; gap: 12px; padding: 6px 0; }
-  .discover-stage {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
+  .discover-stage { width: 100%; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
   .tap-step-card {
-    flex: 1 1 115px;
-    min-height: 135px;
-    border-radius: 22px;
-    background: #f8fafc;
-    border: 3px dashed #cbd5e1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 12px 8px;
-    position: relative;
-    cursor: pointer;
-    transition: all 0.2s;
+    flex: 1 1 115px; min-height: 135px; border-radius: 22px; background: #f8fafc; border: 3px dashed #cbd5e1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 8px;
+    position: relative; cursor: pointer; transition: all 0.2s;
   }
-  .tap-step-card .step-tag {
-    position: absolute;
-    top: -10px;
-    left: 10px;
-    background: #94a3b8;
-    color: #fff;
-    border-radius: 999px;
-    padding: 1px 9px;
-    font-size: 11px;
-    font-weight: 800;
-  }
-  .tap-step-card.next-target {
-    background: #fffbeb;
-    border: 3.5px solid #f59e0b;
-    transform: scale(1.04);
-    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
-  }
+  .tap-step-card .step-tag { position: absolute; top: -10px; left: 10px; background: #94a3b8; color: #fff; border-radius: 999px; padding: 1px 9px; font-size: 11px; font-weight: 800; }
+  .tap-step-card.next-target { background: #fffbeb; border: 3.5px solid #f59e0b; transform: scale(1.04); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25); }
   .tap-step-card.next-target .step-tag { background: #f59e0b; }
-  .tap-step-card.done {
-    background: #f0fdf4;
-    border: 3px solid #16a34a;
-  }
+  .tap-step-card.done { background: #f0fdf4; border: 3px solid #16a34a; }
   .tap-step-card.done .step-tag { background: #16a34a; }
   .big-glyph { font-size: 56px; font-weight: 800; line-height: 1.05; color: #ea580c; }
   .big-caption { font-size: 17px; font-weight: 800; color: #0f766e; text-align: center; }
-  .color-swatch {
-    width: 68px;
-    height: 68px;
-    border-radius: 50%;
-    border: 4px solid #ffffff;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  }
+  .color-swatch { width: 68px; height: 68px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
 
   /* ===== QUIZ MODE GRID ===== */
   #quizArea { width: 100%; display: none; flex-direction: column; align-items: center; gap: 10px; }
-  .quiz-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    width: 100%;
-    margin-top: 6px;
-  }
+  .quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 6px; }
   .quiz-card {
-    background: #f8fafc;
-    border: 3px solid #cbd5e1;
-    border-radius: 22px;
-    padding: 16px 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    cursor: pointer;
-    transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 22px; padding: 16px 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; transition: transform 0.15s;
   }
   .quiz-card:active { transform: scale(0.95); }
   .quiz-card .q-emoji { font-size: 44px; line-height: 1.1; }
@@ -489,148 +500,49 @@
   .quiz-card.correct { background: #dcfce7; border-color: #16a34a; transform: scale(1.05); }
   .quiz-card.wrong { background: #fee2e2; border-color: #ef4444; animation: shake 0.35s; }
   @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-
   @keyframes pulse { 0%,100% { transform: scale(1.18); } 50% { transform: scale(1.32); } }
   @keyframes pulseTile { 0%,100% { transform: translateY(-4px) scale(1.04); } 50% { transform: translateY(-7px) scale(1.1); } }
 
   #celebrateBar {
-    display: none;
-    background: linear-gradient(135deg, #16a34a, #15803d);
-    color: #ffffff;
-    padding: 9px 16px;
-    border-radius: 16px;
-    font-size: 16px;
-    font-weight: 800;
-    text-align: center;
-    margin-top: 10px;
-    width: 100%;
-    animation: popIn 0.3s ease;
+    display: none; background: linear-gradient(135deg, #16a34a, #15803d); color: #ffffff;
+    padding: 9px 16px; border-radius: 16px; font-size: 16px; font-weight: 800; text-align: center;
+    margin-top: 10px; width: 100%; animation: popIn 0.3s ease;
   }
   @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
   /* ===== CONTROLS & CHIPS ===== */
   .controls { display: flex; gap: 10px; margin: 12px 0 8px 0; }
-  .ctrl-btn {
-    padding: 9px 18px;
-    border: none;
-    border-radius: 999px;
-    font-size: 15px;
-    font-weight: 800;
-    font-family: inherit;
-    color: #ffffff;
-    cursor: pointer;
-    box-shadow: 0 4px 0 rgba(0,0,0,0.18);
-  }
+  .ctrl-btn { padding: 9px 18px; border: none; border-radius: 999px; font-size: 15px; font-weight: 800; font-family: inherit; color: #ffffff; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,0.18); }
   .ctrl-btn:active { transform: translateY(3px); box-shadow: none; }
   .btn-prev  { background: #0284c7; }
   .btn-reset { background: #f59e0b; }
   .btn-next  { background: #16a34a; }
 
-  .selector-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    max-width: 560px;
-    padding: 4px 12px 24px 12px;
-  }
-  .chip {
-    background: #ffffff;
-    border: 2px solid #cbd5e1;
-    border-radius: 11px;
-    padding: 5px 10px;
-    font-size: 14px;
-    font-weight: 800;
-    color: #334155;
-    cursor: pointer;
-  }
+  .selector-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 560px; padding: 4px 12px 24px 12px; }
+  .chip { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 11px; padding: 5px 10px; font-size: 14px; font-weight: 800; color: #334155; cursor: pointer; }
   .chip.active { background: #e11d48; border-color: #be123c; color: #ffffff; }
   .chip.completed { background: #fef9c3; border-color: #eab308; color: #854d0e; }
   .chip.active.completed { background: #e11d48; color: #ffffff; }
 
-  /* ===== MODALS (SETTINGS & STICKER ALBUM) ===== */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.58);
-    z-index: 1500;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .modal-card {
-    background: #ffffff;
-    border-radius: 24px;
-    padding: 18px;
-    max-width: 400px;
-    width: 100%;
-    max-height: 86vh;
-    overflow-y: auto;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.28);
-  }
+  /* ===== MODALS ===== */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 1500; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-card { background: #ffffff; border-radius: 24px; padding: 18px; max-width: 400px; width: 100%; max-height: 86vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.28); }
   .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   .modal-head h3 { margin: 0; color: #0f766e; font-size: 19px; }
   .close-x { background: #f1f5f9; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 17px; cursor: pointer; font-weight: 800; }
 
   .setting-group { margin-bottom: 13px; }
   .setting-group label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 5px; }
-  .setting-group select, .setting-group input[type="range"] {
-    width: 100%;
-    padding: 8px 11px;
-    border-radius: 12px;
-    border: 2px solid #cbd5e1;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-  }
+  .setting-group select, .setting-group input[type="range"] { width: 100%; padding: 8px 11px; border-radius: 12px; border: 2px solid #cbd5e1; font-family: inherit; font-size: 14px; font-weight: 700; }
   .lang-toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .lang-opt {
-    padding: 8px;
-    border-radius: 12px;
-    border: 2px solid #cbd5e1;
-    background: #f8fafc;
-    font-family: inherit;
-    font-weight: 800;
-    cursor: pointer;
-  }
+  .lang-opt { padding: 8px; border-radius: 12px; border: 2px solid #cbd5e1; background: #f8fafc; font-family: inherit; font-weight: 800; cursor: pointer; }
   .lang-opt.selected { background: #0f766e; color: #fff; border-color: #0f766e; }
-  .toggle-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #f8fafc;
-    padding: 9px 12px;
-    border-radius: 12px;
-    border: 2px solid #e2e8f0;
-    font-size: 13.5px;
-    font-weight: 700;
-  }
-  .test-voice-btn {
-    width: 100%;
-    padding: 10px;
-    border: none;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #9333ea, #7e22ce);
-    color: #fff;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-  }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; padding: 9px 12px; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 13.5px; font-weight: 700; }
+  .test-voice-btn { width: 100%; padding: 10px; border: none; border-radius: 14px; background: linear-gradient(135deg, #9333ea, #7e22ce); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 
-  /* Sticker Grid */
   .sticker-info { font-size: 13px; color: #64748b; margin-bottom: 10px; font-weight: 700; text-align: center; }
   .sticker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .sticker-slot {
-    background: #fffbeb;
-    border: 2.5px solid #fbbf24;
-    border-radius: 18px;
-    padding: 12px 6px;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.15s;
-  }
+  .sticker-slot { background: #fffbeb; border: 2.5px solid #fbbf24; border-radius: 18px; padding: 12px 6px; text-align: center; cursor: pointer; transition: transform 0.15s; }
   .sticker-slot:active { transform: scale(0.93); }
   .sticker-slot.locked { background: #f1f5f9; border: 2px dashed #cbd5e1; opacity: 0.65; cursor: default; }
   .sticker-icon { font-size: 38px; display: block; line-height: 1.1; }
@@ -639,22 +551,10 @@
   .sticker-req  { font-size: 11px; font-weight: 700; color: #b45309; }
 
   #toast {
-    position: fixed;
-    bottom: 22px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #0f172a;
-    color: #ffffff;
-    padding: 9px 18px;
-    border-radius: 999px;
-    font-size: 13.5px;
-    font-weight: 700;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s;
-    z-index: 2000;
-    text-align: center;
-    max-width: 90%;
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #ffffff; padding: 9px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    z-index: 2000; text-align: center; max-width: 90%;
   }
   #toast.show { opacity: 1; }
   #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 900; }
@@ -676,6 +576,15 @@
       <div class="home-badge" onclick="openStickers()">⭐ <span id="homeStarCount">0</span></div>
       <div class="home-badge" onclick="openStickers()">🏆 <span id="homeStickerCount">0</span></div>
     </div>
+
+    <!-- Special 1-3 Years Toddler Mode -->
+    <button class="toddler-hero-btn" onclick="startGame('toddler')">
+      <span class="t-icon">🍼</span>
+      <div class="t-text">
+        <div class="t-title">Toddler Mode (1–3 Saal)</div>
+        <div class="t-sub">Bade Picture Cards — Touch karo aur suno!</div>
+      </div>
+    </button>
 
     <div class="game-grid">
       <button class="choice-btn c-abc" onclick="startGame('abc')">
@@ -740,7 +649,7 @@
 
 <!-- ===== MAIN PLAY CARD ===== -->
 <div class="play-card">
-  <div class="card-header">
+  <div class="card-header" id="standardHeader">
     <div class="title-block" onclick="speakCurrentItem(false)">
       <span class="visual-emoji" id="visualEmoji">🍎</span>
       <div>
@@ -749,6 +658,21 @@
       </div>
     </div>
     <div class="progress-pill" id="stepCounter">0 / 5</div>
+  </div>
+
+  <!-- 0. 🍼 Toddler Mode (Giant Picture Cards) -->
+  <div id="toddlerArea">
+    <div class="toddler-cats" id="toddlerCats"></div>
+    <div class="toddler-giant-card" id="toddlerCard" onclick="tapToddlerCard()">
+      <div id="toddlerVisual"></div>
+      <div class="t-giant-en" id="toddlerEn">Lion</div>
+      <div class="t-giant-hi" id="toddlerHi">शेर</div>
+      <div class="t-tap-hint">👆 Picture par touch karo!</div>
+    </div>
+    <div class="toddler-nav">
+      <button class="t-nav-btn t-prev" onclick="prevToddler()">⬅️</button>
+      <button class="t-nav-btn t-next" onclick="nextToddler()">➡️</button>
+    </div>
   </div>
 
   <!-- 1. Trace Mode (A-Z & 1-10) -->
@@ -764,7 +688,7 @@
     <div class="letters-row" id="lettersRow"></div>
   </div>
 
-  <!-- 3. Discovery Tap Mode (Hindi Swar, Colors/Shapes, Animals) -->
+  <!-- 3. Discovery Tap Mode -->
   <div id="discoverArea">
     <div class="discover-stage" id="discoverStage"></div>
   </div>
@@ -839,18 +763,17 @@
 <div id="toast">Saved!</div>
 
 <script>
-// ===== DYNAMIC PWA MANIFEST FOR FULL-SCREEN APP ICON =====
+// ===== PWA MANIFEST =====
 (function setupPWA() {
   const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%230f766e'/><text x='96' y='132' font-size='110' text-anchor='middle'>🦉</text></svg>`;
-  const iconUrl = "data:image/svg+xml," + iconSvg;
   const manifest = {
-    name: "Kids Touch & Learn 8-in-1",
+    name: "Kids Touch & Learn Super App",
     short_name: "Kids Learn",
     start_url: location.href,
     display: "standalone",
     background_color: "#fffbeb",
     theme_color: "#0f766e",
-    icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml" }]
+    icons: [{ src: "data:image/svg+xml," + iconSvg, sizes: "192x192", type: "image/svg+xml" }]
   };
   const link = document.createElement("link");
   link.rel = "manifest";
@@ -860,23 +783,75 @@
 
 let deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", e => {
-  e.preventDefault();
-  deferredPrompt = e;
+  e.preventDefault(); deferredPrompt = e;
   document.getElementById("installBtn").style.display = "block";
 });
 function installApp() {
   if (deferredPrompt) {
     deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(() => {
-      deferredPrompt = null;
-      document.getElementById("installBtn").style.display = "none";
-    });
-  } else {
-    showToast("Chrome ke ⋮ menu se 'Add to Home screen' chunein!");
-  }
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; document.getElementById("installBtn").style.display = "none"; });
+  } else { showToast("Chrome ke ⋮ menu se 'Add to Home screen' chunein!"); }
 }
 
-// ===== DATA MODULES =====
+// ===== 🍼 TODDLER MODE DATA (1-3 YEARS) =====
+const TODDLER_CATS = [
+  {
+    id:"animals", label:"🦁 Animals",
+    items:[
+      { en:"Dog",      hi:"कुत्ता",  hiPh:"डॉग, कुत्ता! भौं-भौं!",        emoji:"🐶" },
+      { en:"Cat",      hi:"बिल्ली",  hiPh:"कैट, बिल्ली! म्याऊँ-म्याऊँ!",   emoji:"🐱" },
+      { en:"Cow",      hi:"गाय",     hiPh:"काऊ, गाय! मूँ!",              emoji:"🐄" },
+      { en:"Lion",     hi:"शेर",     hiPh:"लायन, शेर! दहाड़ता है!",       emoji:"🦁" },
+      { en:"Elephant", hi:"हाथी",    hiPh:"एलीफैंट, हाथी!",              emoji:"🐘" },
+      { en:"Duck",     hi:"बत्तख",   hiPh:"डक, बत्तख! क्वैक-क्वैक!",     emoji:"🦆" },
+      { en:"Monkey",   hi:"बंदर",    hiPh:"मंकी, बंदर!",                 emoji:"🐒" },
+      { en:"Rabbit",   hi:"खरगोश",   hiPh:"रैबिट, खरगोश!",               emoji:"🐰" }
+    ]
+  },
+  {
+    id:"fruits", label:"🍎 Fruits",
+    items:[
+      { en:"Apple",      hi:"सेब",     hiPh:"एप्पल, सेब!",        emoji:"🍎" },
+      { en:"Mango",      hi:"आम",      hiPh:"मैंगो, आम!",         emoji:"🥭" },
+      { en:"Banana",     hi:"केला",    hiPh:"बनाना, केला!",       emoji:"🍌" },
+      { en:"Grapes",     hi:"अंगूर",   hiPh:"ग्रेप्स, अंगूर!",     emoji:"🍇" },
+      { en:"Orange",     hi:"संतरा",   hiPh:"ऑरेंज, संतरा!",      emoji:"🍊" },
+      { en:"Watermelon", hi:"तरबूज",   hiPh:"वॉटरमेलन, तरबूज!",   emoji:"🍉" }
+    ]
+  },
+  {
+    id:"colors", label:"🎨 Colors",
+    items:[
+      { en:"Red",    hi:"लाल",    hiPh:"रेड, लाल रंग!",    hex:"#ef4444" },
+      { en:"Blue",   hi:"नीला",   hiPh:"ब्लू, नीला रंग!",  hex:"#2563eb" },
+      { en:"Yellow", hi:"पीला",   hiPh:"येलो, पीला रंग!",  hex:"#eab308" },
+      { en:"Green",  hi:"हरा",    hiPh:"ग्रीन, हरा रंग!",  hex:"#16a34a" },
+      { en:"Pink",   hi:"गुलाबी", hiPh:"पिंक, गुलाबी रंग!",hex:"#ec4899" },
+      { en:"Orange", hi:"नारंगी", hiPh:"ऑरेंज, नारंगी रंग!",hex:"#f97316" }
+    ]
+  },
+  {
+    id:"vehicles", label:"🚗 Vehicles",
+    items:[
+      { en:"Car",       hi:"कार",       hiPh:"कार! पीं-पीं!",       emoji:"🚗" },
+      { en:"Bus",       hi:"बस",        hiPh:"बस!",                emoji:"🚌" },
+      { en:"Train",     hi:"रेलगाड़ी",  hiPh:"ट्रेन! छुक-छुक!",    emoji:"🚂" },
+      { en:"Airplane",  hi:"हवाई जहाज", hiPh:"एरोप्लेन, हवाई जहाज!",emoji:"✈️" },
+      { en:"Bicycle",   hi:"साइकिल",    hiPh:"साइकिल! ट्रिन-ट्रिन!",emoji:"🚲" }
+    ]
+  },
+  {
+    id:"nums", label:"🔢 1–5",
+    items:[
+      { en:"1 — One",   hi:"एक",   hiPh:"वन, एक!",    emoji:"1️⃣" },
+      { en:"2 — Two",   hi:"दो",   hiPh:"टू, दो!",    emoji:"2️⃣" },
+      { en:"3 — Three", hi:"तीन",  hiPh:"थ्री, तीन!", emoji:"3️⃣" },
+      { en:"4 — Four",  hi:"चार",  hiPh:"फोर, चार!",  emoji:"4️⃣" },
+      { en:"5 — Five",  hi:"पाँच", hiPh:"फाइव, पाँच!",emoji:"5️⃣" }
+    ]
+  }
+];
+
 const LETTER_HI = {
   A:"ए", B:"बी", C:"सी", D:"डी", E:"ई", F:"एफ", G:"जी", H:"एच", I:"आई",
   J:"जे", K:"के", L:"एल", M:"एम", N:"एन", O:"ओ", P:"पी", Q:"क्यू", R:"आर",
@@ -967,51 +942,47 @@ const HINDI_SWAR = [
 ];
 
 const COLORS_SHAPES = [
-  { ch:"Red",      hi:"लाल",      hiPh:"रेड, लाल रंग",       emoji:"🍎", hex:"#ef4444", shape:"circle",   ex:"लाल सेब" },
-  { ch:"Blue",     hi:"नीला",     hiPh:"ब्लू, नीला रंग",     emoji:"🐳", hex:"#2563eb", shape:"circle",   ex:"नीला आसमान" },
-  { ch:"Yellow",   hi:"पीला",     hiPh:"येलो, पीला रंग",     emoji:"🌻", hex:"#eab308", shape:"circle",   ex:"पीला सूरज" },
-  { ch:"Green",    hi:"हरा",      hiPh:"ग्रीन, हरा रंग",     emoji:"🍃", hex:"#16a34a", shape:"circle",   ex:"हरा पत्ता" },
-  { ch:"Orange",   hi:"नारंगी",   hiPh:"ऑरेंज, नारंगी रंग",  emoji:"🍊", hex:"#f97316", shape:"circle",   ex:"नारंगी संतरा" },
-  { ch:"Pink",     hi:"गुलाबी",   hiPh:"पिंक, गुलाबी रंग",   emoji:"🌸", hex:"#ec4899", shape:"circle",   ex:"गुलाबी फूल" },
-  { ch:"Purple",   hi:"बैंगनी",   hiPh:"पर्पल, बैंगनी रंग",  emoji:"🍇", hex:"#9333ea", shape:"circle",   ex:"बैंगनी अंगूर" },
-  { ch:"Circle",   hi:"गोला",     hiPh:"सर्कल, गोला",        emoji:"⭕", hex:"#0284c7", shape:"circle",   ex:"गोल सूरज" },
-  { ch:"Square",   hi:"चौकोर",    hiPh:"स्क्वायर, चौकोर",    emoji:"🟦", hex:"#0d9488", shape:"square",   ex:"चौकोर खिड़की" },
-  { ch:"Triangle", hi:"तिकोना",   hiPh:"ट्रायंगल, तिकोना",   emoji:"🔺", hex:"#e11d48", shape:"triangle", ex:"तिकोना समोसा" },
-  { ch:"Star",     hi:"तारा",     hiPh:"स्टार, तारा",        emoji:"⭐", hex:"#f59e0b", shape:"star",     ex:"चमकता तारा" }
+  { ch:"Red",      hi:"लाल",    hiPh:"रेड, लाल रंग",      emoji:"🍎", hex:"#ef4444", shape:"circle",   ex:"लाल सेब" },
+  { ch:"Blue",     hi:"नीला",   hiPh:"ब्लू, नीला रंग",    emoji:"🐳", hex:"#2563eb", shape:"circle",   ex:"नीला आसमान" },
+  { ch:"Yellow",   hi:"पीला",   hiPh:"येलो, पीला रंग",    emoji:"🌻", hex:"#eab308", shape:"circle",   ex:"पीला सूरज" },
+  { ch:"Green",    hi:"हरा",    hiPh:"ग्रीन, हरा रंग",    emoji:"🍃", hex:"#16a34a", shape:"circle",   ex:"हरा पत्ता" },
+  { ch:"Orange",   hi:"नारंगी", hiPh:"ऑरेंज, नारंगी रंग", emoji:"🍊", hex:"#f97316", shape:"circle",   ex:"नारंगी संतरा" },
+  { ch:"Pink",     hi:"गुलाबी", hiPh:"पिंक, गुलाबी रंग",  emoji:"🌸", hex:"#ec4899", shape:"circle",   ex:"गुलाबी फूल" },
+  { ch:"Purple",   hi:"बैंगनी", hiPh:"पर्पल, बैंगनी रंग", emoji:"🍇", hex:"#9333ea", shape:"circle",   ex:"बैंगनी अंगूर" },
+  { ch:"Circle",   hi:"गोला",   hiPh:"सर्कल, गोला",       emoji:"⭕", hex:"#0284c7", shape:"circle",   ex:"गोल सूरज" },
+  { ch:"Square",   hi:"चौकोर",  hiPh:"स्क्वायर, चौकोर",   emoji:"🟦", hex:"#0d9488", shape:"square",   ex:"चौकोर खिड़की" },
+  { ch:"Triangle", hi:"तिकोना", hiPh:"ट्रायंगल, तिकोना",  emoji:"🔺", hex:"#e11d48", shape:"triangle", ex:"तिकोना समोसा" },
+  { ch:"Star",     hi:"तारा",   hiPh:"स्टार, तारा",       emoji:"⭐", hex:"#f59e0b", shape:"star",     ex:"चमकता तारा" }
 ];
 
 const ANIMALS = [
-  { ch:"Lion",     hi:"शेर",     hiPh:"लायन, शेर",      emoji:"🦁", factHi:"शेर जंगल का राजा है!",      factEn:"Lion is the king of the jungle!" },
-  { ch:"Elephant", hi:"हाथी",    hiPh:"एलीफैंट, हाथी",  emoji:"🐘", factHi:"हाथी की लंबी सूँड़ होती है!", factEn:"Elephant has a long trunk!" },
-  { ch:"Cow",      hi:"गाय",     hiPh:"काऊ, गाय",       emoji:"🐄", factHi:"गाय हमें मीठा दूध देती है!",  factEn:"Cow gives us sweet milk!" },
-  { ch:"Dog",      hi:"कुत्ता",  hiPh:"डॉग, कुत्ता",    emoji:"🐶", factHi:"कुत्ता भौं-भौं बोलता है!",    factEn:"Dog says woof woof!" },
-  { ch:"Cat",      hi:"बिल्ली",  hiPh:"कैट, बिल्ली",    emoji:"🐱", factHi:"बिल्ली म्याऊँ-म्याऊँ करती है!", factEn:"Cat says meow meow!" },
-  { ch:"Monkey",   hi:"बंदर",    hiPh:"मंकी, बंदर",     emoji:"🐒", factHi:"बंदर को केला बहुत पसंद है!",   factEn:"Monkey loves bananas!" },
-  { ch:"Rabbit",   hi:"खरगोश",   hiPh:"रैबिट, खरगोश",   emoji:"🐰", factHi:"खरगोश गाजर खाता है!",         factEn:"Rabbit loves carrots!" },
-  { ch:"Tiger",    hi:"बाघ",     hiPh:"टाइगर, बाघ",     emoji:"🐯", factHi:"बाघ बहुत तेज़ दौड़ता है!",    factEn:"Tiger runs very fast!" },
-  { ch:"Peacock",  hi:"मोर",     hiPh:"पीकॉक, मोर",     emoji:"🦚", factHi:"मोर बारिश में नाचता है!",     factEn:"Peacock dances in the rain!" },
-  { ch:"Duck",     hi:"बत्तख",   hiPh:"डक, बत्तख",      emoji:"🦆", factHi:"बत्तख पानी में तैरती है!",    factEn:"Duck swims in the water!" }
+  { ch:"Lion",     hi:"शेर",    hiPh:"लायन, शेर",     emoji:"🦁", factHi:"शेर जंगल का राजा है!",      factEn:"Lion is the king of the jungle!" },
+  { ch:"Elephant", hi:"हाथी",   hiPh:"एलीफैंट, हाथी", emoji:"🐘", factHi:"हाथी की लंबी सूँड़ होती है!", factEn:"Elephant has a long trunk!" },
+  { ch:"Cow",      hi:"गाय",    hiPh:"काऊ, गाय",      emoji:"🐄", factHi:"गाय हमें मीठा दूध देती है!",  factEn:"Cow gives us sweet milk!" },
+  { ch:"Dog",      hi:"कुत्ता", hiPh:"डॉग, कुत्ता",   emoji:"🐶", factHi:"कुत्ता भौं-भौं बोलता है!",    factEn:"Dog says woof woof!" },
+  { ch:"Cat",      hi:"बिल्ली", hiPh:"कैट, बिल्ली",   emoji:"🐱", factHi:"बिल्ली म्याऊँ-म्याऊँ करती है!", factEn:"Cat says meow meow!" },
+  { ch:"Monkey",   hi:"बंदर",   hiPh:"मंकी, बंदर",    emoji:"🐒", factHi:"बंदर को केला बहुत पसंद है!",   factEn:"Monkey loves bananas!" },
+  { ch:"Rabbit",   hi:"खरगोश",  hiPh:"रैबिट, खरगोश",  emoji:"🐰", factHi:"खरगोश गाजर खाता है!",         factEn:"Rabbit loves carrots!" },
+  { ch:"Tiger",    hi:"बाघ",    hiPh:"टाइगर, बाघ",    emoji:"🐯", factHi:"बाघ बहुत तेज़ दौड़ता है!",    factEn:"Tiger runs very fast!" },
+  { ch:"Peacock",  hi:"मोर",    hiPh:"पीकॉक, मोर",    emoji:"🦚", factHi:"मोर बारिश में नाचता है!",     factEn:"Peacock dances in the rain!" },
+  { ch:"Duck",     hi:"बत्तख",  hiPh:"डक, बत्तख",     emoji:"🦆", factHi:"बत्तख पानी में तैरती है!",    factEn:"Duck swims in the water!" }
 ];
 
 const STICKERS = [
-  { icon:"🦋", name:"Butterfly", req:3 },
-  { icon:"🚀", name:"Rocket",    req:6 },
-  { icon:"🦁", name:"Super Lion",req:9 },
-  { icon:"🌈", name:"Rainbow",   req:12 },
-  { icon:"🦄", name:"Unicorn",   req:15 },
-  { icon:"👑", name:"Royal Crown",req:18 },
-  { icon:"🦖", name:"Dino",      req:21 },
-  { icon:"🍦", name:"Ice Cream", req:24 },
-  { icon:"🎸", name:"Rockstar",  req:27 },
-  { icon:"🐼", name:"Panda",     req:30 },
-  { icon:"🛸", name:"Spaceship", req:35 },
-  { icon:"🏆", name:"Champion",  req:40 }
+  { icon:"🦋", name:"Butterfly", req:3 },  { icon:"🚀", name:"Rocket",    req:6 },
+  { icon:"🦁", name:"Super Lion",req:9 },  { icon:"🌈", name:"Rainbow",   req:12 },
+  { icon:"🦄", name:"Unicorn",   req:15 }, { icon:"👑", name:"Royal Crown",req:18 },
+  { icon:"🦖", name:"Dino",      req:21 }, { icon:"🍦", name:"Ice Cream", req:24 },
+  { icon:"🎸", name:"Rockstar",  req:27 }, { icon:"🐼", name:"Panda",     req:30 },
+  { icon:"🛸", name:"Spaceship", req:35 }, { icon:"🏆", name:"Champion",  req:40 }
 ];
 
 // ===== STATE & PERSISTENCE =====
-let gameMode = "abc";
+let gameMode = "toddler";
 let currentIdx = 0;
 let currentStep = 0;
+let toddlerCatIdx = 0;
+let toddlerItemIdx = 0;
 let activeCheckpoints = [];
 let isDragging = false;
 let quizTarget = null;
@@ -1046,9 +1017,7 @@ function saveState() {
 function getTotalStars() {
   return Object.values(completed).reduce((sum, arr) => sum + arr.length, 0) + quizScore;
 }
-function getUnlockedStickerCount(stars) {
-  return STICKERS.filter(s => stars >= s.req).length;
-}
+function getUnlockedStickerCount(stars) { return STICKERS.filter(s => stars >= s.req).length; }
 function updateTotalStars(checkUnlock = true) {
   const s = getTotalStars();
   const unlocked = getUnlockedStickerCount(s);
@@ -1062,14 +1031,14 @@ function updateTotalStars(checkUnlock = true) {
   prevStickerCount = unlocked;
 }
 
-// ===== ANIMATED HAND GUIDE TIMER =====
+// ===== HAND GUIDE TIMER =====
 function resetHintTimer() {
   clearTimeout(hintTimer);
   ["traceBoard","lettersRow","discoverStage"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove("show-hint");
   });
-  if (gameMode === "quiz") return;
+  if (gameMode === "quiz" || gameMode === "toddler") return;
   hintTimer = setTimeout(() => {
     if (gameMode === "abc" || gameMode === "nums") document.getElementById("traceBoard").classList.add("show-hint");
     else if (gameMode === "days" || gameMode === "months") document.getElementById("lettersRow").classList.add("show-hint");
@@ -1199,11 +1168,10 @@ function startGame(mode) {
   initAudio();
   renderCurrent();
 
-  if (mode !== "quiz") {
-    const greet = langMode === "HI+EN"
-      ? `नमस्ते ${childName}! चलो साथ में मज़ेदार खेल खेलते हैं!`
-      : `Hello ${childName}! Let's play and learn together!`;
-    speakSmooth(greet, true);
+  if (mode === "toddler") {
+    speakSmooth(langMode === "HI+EN" ? `नमस्ते ${childName}! पिक्चर पर टच करो!` : `Hello ${childName}! Tap the big picture!`, true);
+  } else if (mode !== "quiz") {
+    speakSmooth(langMode === "HI+EN" ? `नमस्ते ${childName}! चलो साथ में मज़ेदार खेल खेलते हैं!` : `Hello ${childName}! Let's play and learn together!`, true);
   }
 }
 
@@ -1225,6 +1193,7 @@ function getCurrentList() {
 }
 
 function speakCurrentItem(isCelebration) {
+  if (gameMode === "toddler") { tapToddlerCard(); return; }
   if (gameMode === "quiz") { speakQuizPrompt(); return; }
   const item = getCurrentList()[currentIdx];
   const pHi = [`शाबाश ${childName}! बहुत बढ़िया!`, `वाह ${childName}! तुम तो बहुत स्मार्ट हो!`, `अरे वाह ${childName}! कमाल कर दिया!`][currentIdx % 3];
@@ -1263,27 +1232,93 @@ function renderCurrent() {
   document.getElementById("celebrateBar").style.display = "none";
   updateTotalStars(false);
 
+  const isToddler  = (gameMode === "toddler");
   const isTrace    = (gameMode === "abc" || gameMode === "nums");
   const isSpell    = (gameMode === "days" || gameMode === "months");
   const isDiscover = (gameMode === "hindi" || gameMode === "colors" || gameMode === "animals");
   const isQuiz     = (gameMode === "quiz");
 
-  document.getElementById("traceArea").style.display    = isTrace    ? "flex" : "none";
-  document.getElementById("spellArea").style.display    = isSpell    ? "flex" : "none";
-  document.getElementById("discoverArea").style.display = isDiscover ? "flex" : "none";
-  document.getElementById("quizArea").style.display     = isQuiz     ? "flex" : "none";
-  document.getElementById("controlsBar").style.display  = isQuiz     ? "none" : "flex";
-  document.getElementById("selectorBar").style.display  = isQuiz     ? "none" : "flex";
+  document.getElementById("standardHeader").style.display = isToddler  ? "none" : "flex";
+  document.getElementById("toddlerArea").style.display    = isToddler  ? "flex" : "none";
+  document.getElementById("traceArea").style.display      = isTrace    ? "flex" : "none";
+  document.getElementById("spellArea").style.display      = isSpell    ? "flex" : "none";
+  document.getElementById("discoverArea").style.display   = isDiscover ? "flex" : "none";
+  document.getElementById("quizArea").style.display       = isQuiz     ? "flex" : "none";
+  document.getElementById("controlsBar").style.display    = (isQuiz || isToddler) ? "none" : "flex";
+  document.getElementById("selectorBar").style.display    = (isQuiz || isToddler) ? "none" : "flex";
 
-  if (isTrace) renderTraceGame();
+  if (isToddler) renderToddlerMode();
+  else if (isTrace) renderTraceGame();
   else if (isSpell) renderSpellGame();
   else if (isDiscover) renderDiscoverGame();
   else renderQuizRound();
 
-  if (!isQuiz) { renderSelectorBar(); resetHintTimer(); }
+  if (!isQuiz && !isToddler) { renderSelectorBar(); resetHintTimer(); }
 }
 
-// --- 1. TRACE MODE (A-Z & 1-10) ---
+// --- 0. 🍼 TODDLER MODE ---
+function renderToddlerMode() {
+  const catsEl = document.getElementById("toddlerCats");
+  catsEl.innerHTML = "";
+  TODDLER_CATS.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "t-cat-btn" + (i === toddlerCatIdx ? " active" : "");
+    b.textContent = c.label;
+    b.onclick = () => { toddlerCatIdx = i; toddlerItemIdx = 0; renderToddlerMode(); tapToddlerCard(); };
+    catsEl.appendChild(b);
+  });
+
+  const cat = TODDLER_CATS[toddlerCatIdx];
+  const item = cat.items[toddlerItemIdx];
+  const vis = document.getElementById("toddlerVisual");
+  if (item.hex) {
+    vis.innerHTML = `<div class="t-giant-color" style="background:${item.hex}"></div>`;
+  } else {
+    vis.innerHTML = `<div class="t-giant-emoji">${item.emoji}</div>`;
+  }
+  document.getElementById("toddlerEn").textContent = item.en;
+  document.getElementById("toddlerHi").textContent = item.hi;
+  setBuddy(`${childName}, picture par touch karo!`, false);
+}
+
+function tapToddlerCard() {
+  const cat = TODDLER_CATS[toddlerCatIdx];
+  const item = cat.items[toddlerItemIdx];
+  const card = document.getElementById("toddlerCard");
+  card.classList.remove("pop");
+  void card.offsetWidth;
+  card.classList.add("pop");
+  playMarimba(toddlerItemIdx);
+  launchConfetti(28);
+  setBuddy(`Waah ${childName}! ${item.en} (${item.hi})!`, true);
+  const speech = langMode === "HI+EN" ? `${item.hiPh} शाबाश ${childName}!` : `${item.en}! Good job ${childName}!`;
+  speakSmooth(speech, true, item.en);
+}
+
+function prevToddler() {
+  const len = TODDLER_CATS[toddlerCatIdx].items.length;
+  toddlerItemIdx = (toddlerItemIdx - 1 + len) % len;
+  renderToddlerMode();
+  tapToddlerCard();
+}
+function nextToddler() {
+  const len = TODDLER_CATS[toddlerCatIdx].items.length;
+  toddlerItemIdx = (toddlerItemIdx + 1) % len;
+  renderToddlerMode();
+  tapToddlerCard();
+}
+
+// Swipe support on Toddler giant card
+let swipeStartX = 0;
+const tCard = document.getElementById("toddlerCard");
+tCard.addEventListener("touchstart", e => { swipeStartX = e.touches[0].clientX; }, { passive: true });
+tCard.addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - swipeStartX;
+  if (dx > 55) prevToddler();
+  else if (dx < -55) nextToddler();
+}, { passive: true });
+
+// --- 1. TRACE MODE ---
 function renderTraceGame() {
   const item = getCurrentList()[currentIdx];
   document.getElementById("visualEmoji").textContent = item.emoji;
@@ -1320,8 +1355,7 @@ function renderTraceGame() {
   activeCheckpoints.forEach((cp, idx) => {
     const dot = document.createElement("div");
     dot.className = "trace-dot" + (idx === 0 ? " next-target" : "");
-    dot.style.left = cp.x + "px";
-    dot.style.top = cp.y + "px";
+    dot.style.left = cp.x + "px"; dot.style.top = cp.y + "px";
     dot.textContent = idx + 1;
     board.appendChild(dot);
   });
@@ -1376,7 +1410,7 @@ function completeTraceStep() {
   }
 }
 
-// --- 2. SPELLING MODE (Days & Months) ---
+// --- 2. SPELLING MODE ---
 function renderSpellGame() {
   const item = getCurrentList()[currentIdx];
   const proper = item.en.charAt(0) + item.en.slice(1).toLowerCase();
@@ -1407,8 +1441,7 @@ function handleSpellTouch(idx) {
   playMarimba(idx);
 
   const ch = item.en[idx];
-  const letterSpeech = langMode === "HI+EN" ? (LETTER_HI[ch] || ch) : ch;
-  speakSmooth(letterSpeech, true);
+  speakSmooth(langMode === "HI+EN" ? (LETTER_HI[ch] || ch) : ch, true);
 
   currentStep++;
   document.getElementById("stepCounter").textContent = `${currentStep} / ${item.en.length}`;
@@ -1424,7 +1457,7 @@ function handleSpellTouch(idx) {
   }
 }
 
-// --- 3. DISCOVERY TAP MODE (Hindi Swar, Colors/Shapes, Animals) ---
+// --- 3. DISCOVERY TAP MODE ---
 function renderDiscoverGame() {
   const item = getCurrentList()[currentIdx];
   document.getElementById("visualEmoji").textContent = item.emoji;
@@ -1493,11 +1526,8 @@ function renderQuizRound() {
   quizLocked = false;
   document.getElementById("celebrateBar").style.display = "none";
   const pools = [
-    { type:"abc",     list:ALPHABETS },
-    { type:"nums",    list:NUMBERS },
-    { type:"days",    list:DAYS },
-    { type:"animals", list:ANIMALS },
-    { type:"colors",  list:COLORS_SHAPES }
+    { type:"abc", list:ALPHABETS }, { type:"nums", list:NUMBERS },
+    { type:"days", list:DAYS }, { type:"animals", list:ANIMALS }, { type:"colors", list:COLORS_SHAPES }
   ];
   const pickedPool = pools[Math.floor(Math.random() * pools.length)];
   const shuffled = [...pickedPool.list].sort(() => Math.random() - 0.5).slice(0, 4);
@@ -1514,8 +1544,7 @@ function renderQuizRound() {
   shuffled.forEach(item => {
     const card = document.createElement("div");
     card.className = "quiz-card";
-    const labelText = item.ch || item.short;
-    card.innerHTML = `<span class="q-emoji">${item.emoji}</span><span class="q-text">${labelText}</span>`;
+    card.innerHTML = `<span class="q-emoji">${item.emoji}</span><span class="q-text">${item.ch || item.short}</span>`;
     card.onclick = () => handleQuizAnswer(item, card);
     grid.appendChild(card);
   });
@@ -1527,12 +1556,8 @@ function speakQuizPrompt() {
   let targetHi = quizTarget.hiPh;
   let targetEn = quizTarget.word || quizTarget.ch || (quizTarget.en.charAt(0) + quizTarget.en.slice(1).toLowerCase());
   if (quizTarget._poolType === "nums") targetHi = `${quizTarget.hiPh}, ${quizTarget.hi}`;
-
   setBuddy(`${childName}, '${targetEn}' kahan hai? Touch karo!`, true);
-  const promptText = langMode === "HI+EN"
-    ? `${childName}, इसमें से ${targetHi} कहाँ है? टच करो!`
-    : `${childName}, where is ${targetEn}? Touch it!`;
-  speakSmooth(promptText, true);
+  speakSmooth(langMode === "HI+EN" ? `${childName}, इसमें से ${targetHi} कहाँ है? टच करो!` : `${childName}, where is ${targetEn}? Touch it!`, true);
 }
 
 function handleQuizAnswer(item, cardEl) {
@@ -1540,16 +1565,13 @@ function handleQuizAnswer(item, cardEl) {
   if (item === quizTarget) {
     quizLocked = true;
     cardEl.classList.add("correct");
-    quizScore++;
-    saveState();
-    updateTotalStars(true);
+    quizScore++; saveState(); updateTotalStars(true);
     document.getElementById("stepCounter").textContent = `⭐ ${quizScore}`;
     const cBar = document.getElementById("celebrateBar");
     cBar.textContent = `🎉 Bilkul Sahi ${childName}! ⭐`;
     cBar.style.display = "block";
     setBuddy(`Waah ${childName}! Bilkul sahi pakda! ⭐`, true);
-    playFanfare();
-    launchConfetti();
+    playFanfare(); launchConfetti(60);
     speakSmooth(langMode === "HI+EN" ? `शाबाश ${childName}! बिल्कुल सही!` : `Awesome ${childName}! That is right!`, true);
     setTimeout(() => { if (gameMode === "quiz") renderQuizRound(); }, 2300);
   } else {
@@ -1562,10 +1584,7 @@ function handleQuizAnswer(item, cardEl) {
 
 function finishCurrentItem() {
   const item = getCurrentList()[currentIdx];
-  if (!completed[gameMode].includes(currentIdx)) {
-    completed[gameMode].push(currentIdx);
-    saveState();
-  }
+  if (!completed[gameMode].includes(currentIdx)) { completed[gameMode].push(currentIdx); saveState(); }
   updateTotalStars(true);
 
   const label = (gameMode === "abc") ? `${item.ch} for ${item.word}`
@@ -1579,8 +1598,7 @@ function finishCurrentItem() {
   cBar.style.display = "block";
   setBuddy(`Waah ${childName}! Bahut badhiya kiya! ⭐`, true);
 
-  playFanfare();
-  launchConfetti();
+  playFanfare(); launchConfetti(60);
   setTimeout(() => speakCurrentItem(true), 220);
   renderSelectorBar();
 }
@@ -1590,7 +1608,6 @@ function renderSelectorBar() {
   bar.innerHTML = "";
   const list = getCurrentList();
   const doneArr = completed[gameMode];
-
   list.forEach((item, i) => {
     const chip = document.createElement("button");
     const isDone = doneArr.includes(i);
@@ -1605,7 +1622,7 @@ function prevItem() { const len = getCurrentList().length; currentIdx = (current
 function nextItem() { const len = getCurrentList().length; currentIdx = (currentIdx + 1) % len; renderCurrent(); }
 function resetCurrent() { renderCurrent(); }
 
-// ===== STICKER ALBUM MODAL =====
+// ===== STICKERS & SETTINGS =====
 function openStickers() {
   const stars = getTotalStars();
   const unlocked = getUnlockedStickerCount(stars);
@@ -1634,7 +1651,6 @@ function openStickers() {
 }
 function closeStickers() { document.getElementById("stickerModal").style.display = "none"; }
 
-// ===== SETTINGS MODAL =====
 function openSettings() {
   populateVoiceSelect();
   document.getElementById("optHiEn").classList.toggle("selected", langMode === "HI+EN");
@@ -1654,16 +1670,9 @@ function setLang(m) {
 }
 function onVoiceSelectChange() { selectedVoiceURI = document.getElementById("voiceSelect").value; saveState(); testSelectedVoice(); }
 function onRateChange(val) { speechRate = parseFloat(val); document.getElementById("rateVal").textContent = speechRate.toFixed(2) + "x"; saveState(); }
-function toggleCustomAudio(checked) {
-  useCustomAudio = checked;
-  saveState();
-  showToast(checked ? "Custom MP3 Audio ON (audio/ folder)" : "System Voice ON");
-}
+function toggleCustomAudio(checked) { useCustomAudio = checked; saveState(); showToast(checked ? "Custom MP3 Audio ON (audio/ folder)" : "System Voice ON"); }
 function testSelectedVoice() {
-  const msg = langMode === "HI+EN"
-    ? `नमस्ते ${childName}! क्या अब मेरी आवाज़ साफ और प्यारी लग रही है?`
-    : `Hello ${childName}! How does my voice sound now?`;
-  speakSmooth(msg, true);
+  speakSmooth(langMode === "HI+EN" ? `नमस्ते ${childName}! क्या अब मेरी आवाज़ साफ और प्यारी लग रही है?` : `Hello ${childName}! How does my voice sound now?`, true);
 }
 
 function changeName() {
@@ -1672,32 +1681,29 @@ function changeName() {
     childName = n.trim();
     document.getElementById("childNameBadge").textContent = childName;
     document.getElementById("childNameInput").value = childName;
-    saveState();
-    renderCurrent();
+    saveState(); renderCurrent();
   }
 }
 
 function showToast(msg) {
   const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
+  t.textContent = msg; t.classList.add("show");
   setTimeout(() => t.classList.remove("show"), 2400);
 }
 
 function shareGame() {
   const url = window.location.href;
-  const text = `🦉 ${childName} ke saath khelein 8-in-1 Kids Super App (A-Z, हिंदी स्वर, 1-10, Days, Months, Colors, Animals & Quiz)!\n${url}`;
-  if (navigator.share) { navigator.share({ title: "Kids Touch & Learn 8-in-1", text, url }).catch(() => {}); }
+  const text = `🦉 ${childName} ke saath khelein Toddler & 8-in-1 Kids Super App!\n${url}`;
+  if (navigator.share) { navigator.share({ title: "Kids Touch & Learn Super App", text, url }).catch(() => {}); }
   else if (navigator.clipboard) { navigator.clipboard.writeText(text).then(() => showToast("Link copy ho gaya! WhatsApp par paste karein")); }
 }
 
-function launchConfetti() {
+function launchConfetti(count = 60) {
   const canvas = document.getElementById("confettiCanvas");
   const ctx = canvas.getContext("2d");
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
   const colors = ["#ef4444", "#f59e0b", "#10b981", "#3b82f6", "#a855f7", "#ec4899"];
-  const pieces = Array.from({ length: 65 }, () => ({
+  const pieces = Array.from({ length: count }, () => ({
     x: Math.random() * canvas.width, y: -20 - Math.random() * 80,
     w: 8 + Math.random() * 6, h: 6 + Math.random() * 6,
     vy: 3 + Math.random() * 4, vx: (Math.random() - 0.5) * 3,
@@ -1711,7 +1717,7 @@ function launchConfetti() {
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
       ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
     });
-    if (++frame < 85) requestAnimationFrame(draw);
+    if (++frame < 75) requestAnimationFrame(draw);
     else ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
   draw();
