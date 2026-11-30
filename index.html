@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kids Learn">
-<title>Kids Touch & Learn — Toddler & 8-in-1 Super App</title>
-<meta property="og:title" content="Kids Touch & Learn — Toddler & 8-in-1 Super App">
-<meta property="og:description" content="Toddler Mode (1-3 saal) + A-Z, Hindi Swar, 1-10, Days, Months, Colors, Animals & Quiz!">
+<title>Kids Touch & Learn — Complete Super App</title>
+<meta property="og:title" content="Kids Touch & Learn — Complete Super App">
+<meta property="og:description" content="Toddler Mode, Balloon Pop, Rhymes, Magic Slate, A-Z, हिंदी वर्णमाला (अ-ज्ञ), 1-10, Days, Months & Quiz!">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap');
 
@@ -36,429 +36,301 @@
     background: linear-gradient(145deg, #0d9488 0%, #0f766e 50%, #115e59 100%);
     z-index: 1000;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    padding: 14px;
+    padding: 12px;
     overflow-y: auto;
   }
   .welcome-card {
     background: #ffffff;
-    border-radius: 28px;
-    padding: 18px 15px;
-    max-width: 440px;
+    border-radius: 26px;
+    padding: 16px 14px 18px 14px;
+    max-width: 450px;
     width: 100%;
     text-align: center;
     box-shadow: 0 24px 60px rgba(0,0,0,0.3);
     border: 4px solid #fbbf24;
-    margin: auto;
+    margin: auto 0;
   }
-  .mascot-hero { font-size: 42px; line-height: 1; margin-bottom: 2px; animation: floaty 2.4s ease-in-out infinite; display: inline-block; }
+  .mascot-hero { font-size: 40px; line-height: 1; margin-bottom: 2px; animation: floaty 2.4s ease-in-out infinite; display: inline-block; }
   @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-  .welcome-title { font-size: 21px; font-weight: 800; color: #0f766e; margin: 0; line-height: 1.15; }
-  .welcome-sub { font-size: 12px; color: #64748b; margin: 2px 0 10px 0; }
+  .welcome-title { font-size: 20px; font-weight: 800; color: #0f766e; margin: 0; line-height: 1.15; }
+  .welcome-sub { font-size: 12px; color: #64748b; margin: 2px 0 9px 0; }
 
   .name-row { display: flex; gap: 6px; margin-bottom: 10px; align-items: center; }
   .name-row input {
-    flex: 1;
-    min-width: 0;
-    padding: 8px 12px;
-    border-radius: 14px;
-    border: 2.5px solid #cbd5e1;
-    font-size: 16px;
-    font-weight: 800;
-    font-family: inherit;
-    color: #0f766e;
-    outline: none;
+    flex: 1; min-width: 0; padding: 7px 11px; border-radius: 13px;
+    border: 2.5px solid #cbd5e1; font-size: 15.5px; font-weight: 800;
+    font-family: inherit; color: #0f766e; outline: none;
   }
   .name-row input:focus { border-color: #0d9488; }
   .home-badge {
-    background: #fef9c3;
-    border: 2px solid #facc15;
-    border-radius: 14px;
-    padding: 7px 10px;
-    font-size: 14px;
-    font-weight: 800;
-    color: #a16207;
-    white-space: nowrap;
-    cursor: pointer;
+    background: #fef9c3; border: 2px solid #facc15; border-radius: 13px;
+    padding: 6px 9px; font-size: 13.5px; font-weight: 800; color: #a16207;
+    white-space: nowrap; cursor: pointer;
   }
 
-  /* Special Toddler Banner Button */
   .toddler-hero-btn {
-    width: 100%;
-    border: none;
-    border-radius: 20px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
+    width: 100%; border: none; border-radius: 18px; padding: 11px 14px; margin-bottom: 9px;
     background: linear-gradient(135deg, #ff6b6b 0%, #f59e0b 100%);
-    box-shadow: 0 5px 0 #c2410c;
-    color: #ffffff;
-    font-family: inherit;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    cursor: pointer;
-    transition: transform 0.12s;
+    box-shadow: 0 4px 0 #c2410c; color: #ffffff; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 11px;
+    cursor: pointer; transition: transform 0.12s;
   }
   .toddler-hero-btn:active { transform: scale(0.96); }
-  .toddler-hero-btn .t-icon { font-size: 36px; line-height: 1; }
-  .toddler-hero-btn .t-text { text-align: left; line-height: 1.2; }
-  .toddler-hero-btn .t-title { font-size: 17px; font-weight: 800; }
-  .toddler-hero-btn .t-sub { font-size: 11.5px; opacity: 0.95; font-weight: 600; }
+  .toddler-hero-btn .t-icon { font-size: 34px; line-height: 1; }
+  .toddler-hero-btn .t-text { text-align: left; line-height: 1.18; }
+  .toddler-hero-btn .t-title { font-size: 16.5px; font-weight: 800; }
+  .toddler-hero-btn .t-sub { font-size: 11px; opacity: 0.95; font-weight: 600; }
 
   .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .choice-btn {
-    border: none;
-    border-radius: 17px;
-    padding: 10px 8px;
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 800;
-    line-height: 1.15;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    transition: transform 0.12s;
+    border: none; border-radius: 16px; padding: 9px 7px; color: #ffffff;
+    font-family: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.15;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center;
+    gap: 2px; transition: transform 0.12s;
   }
-  .choice-btn span.big-icon { font-size: 26px; }
+  .choice-btn span.big-icon { font-size: 24px; }
   .choice-btn small { font-size: 10px; opacity: 0.92; font-weight: 600; }
   .choice-btn:active { transform: scale(0.95); }
+
+  .c-balloon { background: linear-gradient(135deg, #fb7185, #e11d48); box-shadow: 0 4px 0 #9f1239; }
+  .c-rhymes  { background: linear-gradient(135deg, #c084fc, #9333ea); box-shadow: 0 4px 0 #6b21a8; }
+  .c-slate   { background: linear-gradient(135deg, #2dd4bf, #0d9488); box-shadow: 0 4px 0 #115e59; }
   .c-abc     { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 4px 0 #c2410c; }
   .c-hindi   { background: linear-gradient(135deg, #f97316, #dc2626); box-shadow: 0 4px 0 #991b1b; }
+  .c-vyanjan { background: linear-gradient(135deg, #ea580c, #b91c1c); box-shadow: 0 4px 0 #7f1d1d; }
   .c-nums    { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 0 #047857; }
   .c-days    { background: linear-gradient(135deg, #3b82f6, #1d4ed8); box-shadow: 0 4px 0 #1e40af; }
-  .c-months  { background: linear-gradient(135deg, #a855f7, #7e22ce); box-shadow: 0 4px 0 #6b21a8; }
+  .c-months  { background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 4px 0 #4c1d95; }
   .c-colors  { background: linear-gradient(135deg, #06b6d4, #0284c7); box-shadow: 0 4px 0 #0369a1; }
   .c-animals { background: linear-gradient(135deg, #84cc16, #16a34a); box-shadow: 0 4px 0 #15803d; }
   .c-quiz    { background: linear-gradient(135deg, #ec4899, #be185d); box-shadow: 0 4px 0 #9d174d; }
 
   #installBtn {
-    display: none;
-    margin-top: 10px;
-    width: 100%;
-    padding: 8px;
-    border-radius: 14px;
-    border: 2px dashed #0f766e;
-    background: #f0fdfa;
-    color: #0f766e;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
+    display: none; margin-top: 9px; width: 100%; padding: 8px; border-radius: 13px;
+    border: 2px dashed #0f766e; background: #f0fdfa; color: #0f766e;
+    font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
   }
 
   /* ===== CLEAN SINGLE-ROW TOP BAR ===== */
   .top-bar {
-    width: 100%;
-    max-width: 560px;
-    padding: 10px 12px 6px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 5px;
+    width: 100%; max-width: 560px; padding: 9px 10px 5px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
   }
-  .top-left, .top-right { display: flex; align-items: center; gap: 5px; }
+  .top-left, .top-right { display: flex; align-items: center; gap: 4px; }
   .icon-pill {
-    background: #ffffff;
-    border: 2px solid #fde68a;
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 13.5px;
-    font-weight: 800;
-    font-family: inherit;
-    color: #1e293b;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
-    cursor: pointer;
-    white-space: nowrap;
+    background: #ffffff; border: 2px solid #fde68a; border-radius: 999px;
+    padding: 5px 9px; font-size: 13px; font-weight: 800; font-family: inherit;
+    color: #1e293b; display: inline-flex; align-items: center; gap: 3px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06); cursor: pointer; white-space: nowrap;
   }
   .icon-pill:active { transform: scale(0.93); }
-  .pill-home    { background: #0f766e; color: #fff; border-color: #0f766e; }
-  .pill-trophy  { background: #fef08a; color: #854d0e; border-color: #eab308; }
-  .pill-gear    { background: #0284c7; color: #fff; border-color: #0284c7; }
-  .pill-share   { background: #e11d48; color: #fff; border-color: #e11d48; }
+  .pill-home   { background: #0f766e; color: #fff; border-color: #0f766e; }
+  .pill-trophy { background: #fef08a; color: #854d0e; border-color: #eab308; }
+  .pill-bgm    { background: #f3e8ff; color: #7e22ce; border-color: #c084fc; }
+  .pill-bgm.on { background: #9333ea; color: #fff; border-color: #7e22ce; }
+  .pill-gear   { background: #0284c7; color: #fff; border-color: #0284c7; }
+  .pill-timer  { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; display: none; }
 
   /* ===== TALKING BUDDY BAR ===== */
   .buddy-bar {
-    width: calc(100% - 24px);
-    max-width: 540px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 3px 0 8px 0;
+    width: calc(100% - 20px); max-width: 540px;
+    display: flex; align-items: center; gap: 8px; margin: 3px 0 7px 0;
   }
   .buddy-avatar {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: #ffffff;
-    border: 3px solid #fbbf24;
-    font-size: 26px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    cursor: pointer;
+    width: 44px; height: 44px; border-radius: 50%; background: #ffffff;
+    border: 3px solid #fbbf24; font-size: 25px; display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08); cursor: pointer;
   }
   .buddy-avatar.bounce { animation: buddyJump 0.45s ease; }
   @keyframes buddyJump { 0%,100% { transform: scale(1); } 40% { transform: scale(1.2) rotate(-8deg); } 70% { transform: scale(1.1) rotate(8deg); } }
 
   .buddy-bubble {
-    flex: 1;
-    background: #ffffff;
-    border: 2.5px solid #fbbf24;
-    border-radius: 18px;
-    padding: 7px 12px;
-    font-size: 14px;
-    font-weight: 700;
-    color: #0f766e;
+    flex: 1; background: #ffffff; border: 2.5px solid #fbbf24; border-radius: 17px;
+    padding: 6px 11px; font-size: 13.5px; font-weight: 700; color: #0f766e;
     box-shadow: 0 4px 12px rgba(245, 158, 11, 0.12);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
   }
   .speak-mini {
-    background: #9333ea;
-    color: #fff;
-    border: none;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    cursor: pointer;
+    background: #9333ea; color: #fff; border: none; border-radius: 50%;
+    width: 29px; height: 29px; font-size: 13px; display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer;
   }
 
   /* ===== MAIN PLAY CARD ===== */
   .play-card {
-    background: #ffffff;
-    border: 3.5px solid #fbbf24;
-    border-radius: 28px;
-    width: calc(100% - 24px);
-    max-width: 540px;
-    min-height: 345px;
-    padding: 14px 14px 16px 14px;
-    box-shadow: 0 14px 35px rgba(180, 83, 9, 0.12);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
+    background: #ffffff; border: 3.5px solid #fbbf24; border-radius: 26px;
+    width: calc(100% - 20px); max-width: 540px; min-height: 350px;
+    padding: 13px 13px 15px 13px; box-shadow: 0 14px 35px rgba(180, 83, 9, 0.12);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
     position: relative;
   }
 
   .card-header {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
   }
-  .title-block { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-  .visual-emoji { font-size: 42px; line-height: 1; }
-  .visual-label { font-size: 20px; font-weight: 800; color: #b45309; line-height: 1.15; }
-  .visual-sub   { font-size: 13px; color: #64748b; font-weight: 600; }
+  .title-block { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+  .visual-emoji { font-size: 40px; line-height: 1; }
+  .visual-label { font-size: 19.5px; font-weight: 800; color: #b45309; line-height: 1.15; }
+  .visual-sub   { font-size: 12.5px; color: #64748b; font-weight: 600; }
   .progress-pill {
-    background: #fef3c7;
-    color: #b45309;
-    border-radius: 999px;
-    padding: 4px 11px;
-    font-size: 13px;
-    font-weight: 800;
-    white-space: nowrap;
+    background: #fef3c7; color: #b45309; border-radius: 999px;
+    padding: 4px 10px; font-size: 13px; font-weight: 800; white-space: nowrap;
   }
 
-  /* ===== 🍼 TODDLER MODE GIANT CARD ===== */
-  #toddlerArea {
-    width: 100%;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-  .toddler-cats {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
-  }
+  /* ===== 🍼 TODDLER MODE ===== */
+  #toddlerArea { width: 100%; display: none; flex-direction: column; align-items: center; gap: 10px; }
+  .toddler-cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; width: 100%; }
   .t-cat-btn {
-    background: #f1f5f9;
-    border: 2px solid #cbd5e1;
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    color: #334155;
-    cursor: pointer;
+    background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 999px;
+    padding: 4px 10px; font-family: inherit; font-size: 12.5px; font-weight: 800; color: #334155; cursor: pointer;
   }
-  .t-cat-btn.active {
-    background: #f59e0b;
-    border-color: #d97706;
-    color: #ffffff;
-  }
+  .t-cat-btn.active { background: #f59e0b; border-color: #d97706; color: #ffffff; }
   .toddler-giant-card {
-    width: 100%;
-    min-height: 270px;
-    border-radius: 26px;
+    width: 100%; min-height: 265px; border-radius: 24px;
     background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
-    border: 4px solid #f59e0b;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    cursor: pointer;
-    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
-    transition: transform 0.18s;
-    position: relative;
+    border: 4px solid #f59e0b; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 16px; cursor: pointer;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2); transition: transform 0.18s;
   }
   .toddler-giant-card:active { transform: scale(0.96); }
-  .toddler-giant-card.pop { animation: giantPop 0.42s ease; }
-  @keyframes giantPop {
-    0% { transform: scale(1); }
-    40% { transform: scale(1.07); }
-    100% { transform: scale(1); }
-  }
-  .t-giant-emoji { font-size: 118px; line-height: 1.05; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.12)); }
-  .t-giant-color { width: 110px; height: 110px; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.2); margin-bottom: 6px; }
-  .t-giant-en { font-size: 32px; font-weight: 800; color: #0f766e; margin-top: 6px; line-height: 1.1; }
-  .t-giant-hi { font-size: 22px; font-weight: 700; color: #ea580c; }
-  .t-tap-hint { font-size: 12.5px; color: #64748b; font-weight: 700; margin-top: 6px; }
-
-  .toddler-nav {
-    display: flex;
-    width: 100%;
-    gap: 12px;
-    margin-top: 4px;
-  }
+  .toddler-giant-card.pop { animation: giantPop 0.4s ease; }
+  @keyframes giantPop { 0% { transform: scale(1); } 40% { transform: scale(1.07); } 100% { transform: scale(1); } }
+  .t-giant-emoji { font-size: 112px; line-height: 1.05; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.12)); }
+  .t-giant-color { width: 106px; height: 106px; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.2); margin-bottom: 6px; }
+  .t-giant-en { font-size: 30px; font-weight: 800; color: #0f766e; margin-top: 5px; line-height: 1.1; }
+  .t-giant-hi { font-size: 21px; font-weight: 700; color: #ea580c; }
+  .t-tap-hint { font-size: 12px; color: #64748b; font-weight: 700; margin-top: 5px; }
+  .toddler-nav { display: flex; width: 100%; gap: 12px; margin-top: 2px; }
   .t-nav-btn {
-    flex: 1;
-    padding: 14px;
-    border: none;
-    border-radius: 20px;
-    font-family: inherit;
-    font-size: 20px;
-    font-weight: 800;
-    color: #fff;
-    cursor: pointer;
-    box-shadow: 0 5px 0 rgba(0,0,0,0.18);
+    flex: 1; padding: 13px; border: none; border-radius: 18px; font-family: inherit;
+    font-size: 20px; font-weight: 800; color: #fff; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,0.18);
   }
   .t-nav-btn:active { transform: translateY(3px); box-shadow: none; }
   .t-prev { background: #0284c7; }
   .t-next { background: #16a34a; }
 
+  /* ===== 🎈 BALLOON POP MODE ===== */
+  #balloonArea { width: 100%; display: none; flex-direction: column; align-items: center; gap: 8px; }
+  #balloonStage {
+    width: 100%; height: 320px; border-radius: 22px; position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 65%, #dcfce7 100%);
+    border: 3px solid #38bdf8;
+  }
+  .balloon {
+    position: absolute; width: 66px; height: 78px; border-radius: 50% 50% 48% 48%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 28px; font-weight: 800; cursor: pointer;
+    box-shadow: inset -8px -10px 16px rgba(0,0,0,0.18), 0 6px 12px rgba(0,0,0,0.12);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  }
+  .balloon::after {
+    content: ""; position: absolute; bottom: -22px; left: 50%; width: 2px; height: 22px;
+    background: rgba(100,116,139,0.55); transform: translateX(-50%);
+  }
+  .pop-burst {
+    position: absolute; font-size: 32px; pointer-events: none;
+    animation: burstFade 0.45s ease-out forwards;
+  }
+  @keyframes burstFade { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+
+  /* ===== 🎵 RHYMES PLAYER MODE ===== */
+  #rhymesArea { width: 100%; display: none; flex-direction: column; align-items: center; gap: 10px; }
+  .rhyme-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; }
+  .rhyme-tab {
+    background: #f3e8ff; border: 2px solid #d8b4fe; border-radius: 999px;
+    padding: 5px 11px; font-family: inherit; font-size: 12.5px; font-weight: 800; color: #6b21a8; cursor: pointer;
+  }
+  .rhyme-tab.active { background: #9333ea; border-color: #7e22ce; color: #fff; }
+  .rhyme-stage {
+    width: 100%; background: linear-gradient(145deg, #faf5ff 0%, #fce7f3 100%);
+    border: 3px solid #c084fc; border-radius: 22px; padding: 16px 14px; text-align: center;
+  }
+  .rhyme-emoji { font-size: 64px; line-height: 1.1; display: inline-block; }
+  .rhyme-emoji.dancing { animation: rhymeDance 0.7s ease-in-out infinite alternate; }
+  @keyframes rhymeDance { 0% { transform: rotate(-10deg) scale(1); } 100% { transform: rotate(10deg) scale(1.12); } }
+  .rhyme-title { font-size: 20px; font-weight: 800; color: #7e22ce; margin: 4px 0 8px 0; }
+  .rhyme-lyrics {
+    font-size: 16.5px; font-weight: 700; color: #334155; line-height: 1.55;
+    background: rgba(255,255,255,0.75); border-radius: 14px; padding: 10px; white-space: pre-line;
+  }
+  .rhyme-controls { display: flex; gap: 10px; width: 100%; margin-top: 4px; }
+  .rhyme-btn {
+    flex: 1; border: none; border-radius: 16px; padding: 11px; font-family: inherit;
+    font-size: 16px; font-weight: 800; color: #fff; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+  }
+  .rhyme-btn:active { transform: translateY(2px); box-shadow: none; }
+  .btn-play-rhyme { background: linear-gradient(135deg, #9333ea, #7e22ce); }
+  .btn-stop-rhyme { background: #ef4444; max-width: 100px; }
+
+  /* ===== 🎨 MAGIC DRAWING SLATE ===== */
+  #slateArea { width: 100%; display: none; flex-direction: column; align-items: center; gap: 8px; }
+  #slateCanvas {
+    width: 100%; height: 270px; background: #1e293b; border-radius: 20px;
+    border: 4px solid #fbbf24; touch-action: none; cursor: crosshair; display: block;
+  }
+  .slate-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; width: 100%; }
+  .swatch {
+    width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.22); cursor: pointer; transition: transform 0.12s;
+  }
+  .swatch.active { transform: scale(1.24); border-color: #0f172a; }
+  .swatch-rainbow { background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red); }
+  .slate-action {
+    border: none; border-radius: 999px; padding: 6px 12px; font-family: inherit;
+    font-size: 13px; font-weight: 800; color: #fff; cursor: pointer;
+  }
+
   /* ===== ANIMATED HAND GUIDE (👆) ===== */
   .show-hint .next-target::after {
-    content: "👆";
-    position: absolute;
-    bottom: -26px;
-    right: -10px;
-    font-size: 28px;
-    line-height: 1;
-    pointer-events: none;
-    z-index: 20;
-    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
-    animation: handTap 0.75s ease-in-out infinite;
+    content: "👆"; position: absolute; bottom: -26px; right: -10px; font-size: 28px;
+    line-height: 1; pointer-events: none; z-index: 20;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25)); animation: handTap 0.75s ease-in-out infinite;
   }
   @keyframes handTap { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-4px, -7px) scale(0.92); } }
 
   /* ===== TRACE BOARD (A-Z & 1-10) ===== */
   #traceArea { width: 100%; display: flex; flex-direction: column; align-items: center; }
   #traceBoard {
-    width: 280px;
-    height: 250px;
-    position: relative;
-    touch-action: none;
+    width: 280px; height: 250px; position: relative; touch-action: none;
     background: radial-gradient(circle at center, #fffdf5 0%, #fef9c3 100%);
-    border-radius: 22px;
-    border: 2.5px dashed #f59e0b;
-    overflow: visible;
+    border-radius: 22px; border: 2.5px dashed #f59e0b; overflow: visible;
   }
   #traceSvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .trace-dot {
-    position: absolute;
-    width: 34px;
-    height: 34px;
-    margin-left: -17px;
-    margin-top: -17px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.92);
-    border: 3px solid #94a3b8;
-    color: #475569;
-    font-size: 15px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 3;
-    pointer-events: none;
-    transition: transform 0.15s, background 0.15s;
+    position: absolute; width: 34px; height: 34px; margin-left: -17px; margin-top: -17px;
+    border-radius: 50%; background: rgba(255,255,255,0.92); border: 3px solid #94a3b8;
+    color: #475569; font-size: 15px; font-weight: 800; display: flex; align-items: center;
+    justify-content: center; z-index: 3; pointer-events: none; transition: transform 0.15s, background 0.15s;
   }
   .trace-dot.next-target {
-    background: #f59e0b;
-    border-color: #ffffff;
-    color: #ffffff;
-    transform: scale(1.25);
-    box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.35);
-    animation: pulse 0.95s infinite;
-    z-index: 5;
+    background: #f59e0b; border-color: #ffffff; color: #ffffff; transform: scale(1.25);
+    box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.35); animation: pulse 0.95s infinite; z-index: 5;
   }
   .trace-dot.done { background: #16a34a; border-color: #ffffff; color: #ffffff; transform: scale(0.82); animation: none; z-index: 2; }
 
   #countBox {
-    display: none;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 5px;
-    margin-top: 8px;
-    padding: 6px 10px;
-    background: #f0fdf4;
-    border-radius: 14px;
-    border: 1.5px solid #bbf7d0;
-    width: 100%;
+    display: none; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 8px;
+    padding: 6px 10px; background: #f0fdf4; border-radius: 14px; border: 1.5px solid #bbf7d0; width: 100%;
   }
   .count-item { font-size: 24px; transition: transform 0.25s; opacity: 0.35; }
   .count-item.lit { opacity: 1; transform: scale(1.15); }
 
-  /* ===== SPELLING TILES (Days & Months) ===== */
+  /* ===== SPELLING TILES ===== */
   #spellArea { width: 100%; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 14px 0; }
   .letters-row { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 5px; width: 100%; padding: 8px 2px; }
   .letter-tile {
-    flex: 1 1 0;
-    max-width: 54px;
-    aspect-ratio: 0.85;
-    border-radius: 14px;
-    background: #f1f5f9;
-    border: 2.5px dashed #94a3b8;
-    color: #64748b;
-    font-size: clamp(18px, 5.2vw, 28px);
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    cursor: pointer;
-    transition: all 0.18s;
+    flex: 1 1 0; max-width: 54px; aspect-ratio: 0.85; border-radius: 14px;
+    background: #f1f5f9; border: 2.5px dashed #94a3b8; color: #64748b;
+    font-size: clamp(18px, 5.2vw, 28px); font-weight: 800; display: flex;
+    align-items: center; justify-content: center; position: relative; cursor: pointer; transition: all 0.18s;
   }
   .letter-tile .step-num {
-    position: absolute; top: -9px; right: -4px; width: 20px; height: 20px;
-    border-radius: 50%; background: #cbd5e1; color: #334155; font-size: 11px; font-weight: 800;
+    position: absolute; top: -9px; right: -4px; width: 20px; height: 20px; border-radius: 50%;
+    background: #cbd5e1; color: #334155; font-size: 11px; font-weight: 800;
     display: flex; align-items: center; justify-content: center;
   }
   .letter-tile.next-target {
@@ -487,7 +359,7 @@
   .big-caption { font-size: 17px; font-weight: 800; color: #0f766e; text-align: center; }
   .color-swatch { width: 68px; height: 68px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
 
-  /* ===== QUIZ MODE GRID ===== */
+  /* ===== QUIZ MODE ===== */
   #quizArea { width: 100%; display: none; flex-direction: column; align-items: center; gap: 10px; }
   .quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 6px; }
   .quiz-card {
@@ -505,56 +377,73 @@
 
   #celebrateBar {
     display: none; background: linear-gradient(135deg, #16a34a, #15803d); color: #ffffff;
-    padding: 9px 16px; border-radius: 16px; font-size: 16px; font-weight: 800; text-align: center;
-    margin-top: 10px; width: 100%; animation: popIn 0.3s ease;
+    padding: 8px 14px; border-radius: 15px; font-size: 15.5px; font-weight: 800; text-align: center;
+    margin-top: 9px; width: 100%; animation: popIn 0.3s ease;
   }
   @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
   /* ===== CONTROLS & CHIPS ===== */
-  .controls { display: flex; gap: 10px; margin: 12px 0 8px 0; }
-  .ctrl-btn { padding: 9px 18px; border: none; border-radius: 999px; font-size: 15px; font-weight: 800; font-family: inherit; color: #ffffff; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,0.18); }
+  .controls { display: flex; gap: 10px; margin: 10px 0 8px 0; }
+  .ctrl-btn { padding: 9px 17px; border: none; border-radius: 999px; font-size: 14.5px; font-weight: 800; font-family: inherit; color: #ffffff; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,0.18); }
   .ctrl-btn:active { transform: translateY(3px); box-shadow: none; }
   .btn-prev  { background: #0284c7; }
   .btn-reset { background: #f59e0b; }
   .btn-next  { background: #16a34a; }
 
-  .selector-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 560px; padding: 4px 12px 24px 12px; }
-  .chip { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 11px; padding: 5px 10px; font-size: 14px; font-weight: 800; color: #334155; cursor: pointer; }
+  .selector-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; max-width: 560px; padding: 4px 10px 24px 10px; }
+  .chip { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 4px 9px; font-size: 13.5px; font-weight: 800; color: #334155; cursor: pointer; }
   .chip.active { background: #e11d48; border-color: #be123c; color: #ffffff; }
   .chip.completed { background: #fef9c3; border-color: #eab308; color: #854d0e; }
   .chip.active.completed { background: #e11d48; color: #ffffff; }
 
-  /* ===== MODALS ===== */
-  .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 1500; display: none; align-items: center; justify-content: center; padding: 16px; }
-  .modal-card { background: #ffffff; border-radius: 24px; padding: 18px; max-width: 400px; width: 100%; max-height: 86vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.28); }
+  /* ===== MODALS & SCREEN-TIME LOCK ===== */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); z-index: 1500; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-card { background: #ffffff; border-radius: 24px; padding: 18px; max-width: 400px; width: 100%; max-height: 88vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.28); }
   .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   .modal-head h3 { margin: 0; color: #0f766e; font-size: 19px; }
   .close-x { background: #f1f5f9; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 17px; cursor: pointer; font-weight: 800; }
 
-  .setting-group { margin-bottom: 13px; }
+  .setting-group { margin-bottom: 12px; }
   .setting-group label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 5px; }
-  .setting-group select, .setting-group input[type="range"] { width: 100%; padding: 8px 11px; border-radius: 12px; border: 2px solid #cbd5e1; font-family: inherit; font-size: 14px; font-weight: 700; }
+  .setting-group select, .setting-group input[type="range"] { width: 100%; padding: 8px 11px; border-radius: 12px; border: 2px solid #cbd5e1; font-family: inherit; font-size: 13.5px; font-weight: 700; }
   .lang-toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .lang-opt { padding: 8px; border-radius: 12px; border: 2px solid #cbd5e1; background: #f8fafc; font-family: inherit; font-weight: 800; cursor: pointer; }
   .lang-opt.selected { background: #0f766e; color: #fff; border-color: #0f766e; }
-  .toggle-row { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; padding: 9px 12px; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 13.5px; font-weight: 700; }
   .test-voice-btn { width: 100%; padding: 10px; border: none; border-radius: 14px; background: linear-gradient(135deg, #9333ea, #7e22ce); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 
   .sticker-info { font-size: 13px; color: #64748b; margin-bottom: 10px; font-weight: 700; text-align: center; }
   .sticker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .sticker-slot { background: #fffbeb; border: 2.5px solid #fbbf24; border-radius: 18px; padding: 12px 6px; text-align: center; cursor: pointer; transition: transform 0.15s; }
-  .sticker-slot:active { transform: scale(0.93); }
+  .sticker-slot { background: #fffbeb; border: 2.5px solid #fbbf24; border-radius: 18px; padding: 11px 6px; text-align: center; cursor: pointer; }
   .sticker-slot.locked { background: #f1f5f9; border: 2px dashed #cbd5e1; opacity: 0.65; cursor: default; }
-  .sticker-icon { font-size: 38px; display: block; line-height: 1.1; }
+  .sticker-icon { font-size: 36px; display: block; line-height: 1.1; }
   .sticker-slot.locked .sticker-icon { filter: grayscale(1) opacity(0.35); }
-  .sticker-name { font-size: 12px; font-weight: 800; color: #0f766e; margin-top: 3px; }
-  .sticker-req  { font-size: 11px; font-weight: 700; color: #b45309; }
+  .sticker-name { font-size: 11.5px; font-weight: 800; color: #0f766e; margin-top: 3px; }
+  .sticker-req  { font-size: 10.5px; font-weight: 700; color: #b45309; }
+
+  /* Screen-Time Lock Overlay */
+  #lockOverlay {
+    position: fixed; inset: 0; background: linear-gradient(160deg, #1e1b4b 0%, #312e81 100%);
+    z-index: 2500; display: none; align-items: center; justify-content: center; padding: 20px; text-align: center; color: #fff;
+  }
+  .lock-card {
+    background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.25); border-radius: 28px; padding: 26px 20px; max-width: 360px; width: 100%;
+  }
+  .lock-owl { font-size: 72px; margin-bottom: 6px; }
+  .lock-input {
+    width: 110px; padding: 9px; border-radius: 12px; border: none; text-align: center;
+    font-size: 20px; font-weight: 800; font-family: inherit; margin: 10px 0;
+  }
+  .unlock-btn {
+    background: #10b981; color: #fff; border: none; border-radius: 14px;
+    padding: 10px 22px; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
 
   #toast {
     position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
     background: #0f172a; color: #ffffff; padding: 9px 18px; border-radius: 999px;
     font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.25s;
-    z-index: 2000; text-align: center; max-width: 90%;
+    z-index: 3000; text-align: center; max-width: 90%;
   }
   #toast.show { opacity: 1; }
   #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 900; }
@@ -577,7 +466,6 @@
       <div class="home-badge" onclick="openStickers()">🏆 <span id="homeStickerCount">0</span></div>
     </div>
 
-    <!-- Special 1-3 Years Toddler Mode -->
     <button class="toddler-hero-btn" onclick="startGame('toddler')">
       <span class="t-icon">🍼</span>
       <div class="t-text">
@@ -587,13 +475,29 @@
     </button>
 
     <div class="game-grid">
+      <button class="choice-btn c-balloon" onclick="startGame('balloon')">
+        <span class="big-icon">🎈</span>
+        <span>Balloon Pop<br><small>Gubbare Phodo!</small></span>
+      </button>
+      <button class="choice-btn c-rhymes" onclick="startGame('rhymes')">
+        <span class="big-icon">🎵</span>
+        <span>Rhymes & Songs<br><small>बालगीत और संगीत</small></span>
+      </button>
+      <button class="choice-btn c-slate" onclick="startGame('slate')">
+        <span class="big-icon">🎨</span>
+        <span>Magic Slate<br><small>Rainbow Drawing</small></span>
+      </button>
       <button class="choice-btn c-abc" onclick="startGame('abc')">
         <span class="big-icon">🍎</span>
         <span>A to Z<br><small>Trace & Learn</small></span>
       </button>
       <button class="choice-btn c-hindi" onclick="startGame('hindi')">
         <span class="big-icon">🪷</span>
-        <span>हिंदी स्वर<br><small>अ से अः तक</small></span>
+        <span>हिंदी स्वर<br><small>अ से अः (13)</small></span>
+      </button>
+      <button class="choice-btn c-vyanjan" onclick="startGame('vyanjan')">
+        <span class="big-icon">✍️</span>
+        <span>हिंदी व्यंजन<br><small>क से ज्ञ (36)</small></span>
       </button>
       <button class="choice-btn c-nums" onclick="startGame('nums')">
         <span class="big-icon">🔢</span>
@@ -608,7 +512,7 @@
         <span>12 Months<br><small>Jan – Dec</small></span>
       </button>
       <button class="choice-btn c-colors" onclick="startGame('colors')">
-        <span class="big-icon">🎨</span>
+        <span class="big-icon">🌈</span>
         <span>Colors & Shapes<br><small>रंग और आकार</small></span>
       </button>
       <button class="choice-btn c-animals" onclick="startGame('animals')">
@@ -633,8 +537,9 @@
     <button class="icon-pill" onclick="changeName()">👶 <span id="childNameBadge">Rashivi</span></button>
   </div>
   <div class="top-right">
-    <button class="icon-pill pill-gear" onclick="openSettings()">⚙️ Voice</button>
-    <button class="icon-pill pill-share" onclick="shareGame()">📤</button>
+    <div class="icon-pill pill-timer" id="timerBadge">⏱️ 10:00</div>
+    <button class="icon-pill pill-bgm" id="bgmBtn" onclick="toggleBGM()" title="Soft Background Music">🎵</button>
+    <button class="icon-pill pill-gear" onclick="openSettings()">⚙️</button>
   </div>
 </div>
 
@@ -660,13 +565,13 @@
     <div class="progress-pill" id="stepCounter">0 / 5</div>
   </div>
 
-  <!-- 0. 🍼 Toddler Mode (Giant Picture Cards) -->
+  <!-- 0. 🍼 Toddler Mode -->
   <div id="toddlerArea">
     <div class="toddler-cats" id="toddlerCats"></div>
     <div class="toddler-giant-card" id="toddlerCard" onclick="tapToddlerCard()">
       <div id="toddlerVisual"></div>
-      <div class="t-giant-en" id="toddlerEn">Lion</div>
-      <div class="t-giant-hi" id="toddlerHi">शेर</div>
+      <div class="t-giant-en" id="toddlerEn">Dog</div>
+      <div class="t-giant-hi" id="toddlerHi">कुत्ता</div>
       <div class="t-tap-hint">👆 Picture par touch karo!</div>
     </div>
     <div class="toddler-nav">
@@ -675,7 +580,42 @@
     </div>
   </div>
 
-  <!-- 1. Trace Mode (A-Z & 1-10) -->
+  <!-- 1. 🎈 Balloon Pop Mode -->
+  <div id="balloonArea">
+    <div id="balloonStage"></div>
+  </div>
+
+  <!-- 2. 🎵 Rhymes & Songs Player -->
+  <div id="rhymesArea">
+    <div class="rhyme-tabs" id="rhymeTabs"></div>
+    <div class="rhyme-stage">
+      <div class="rhyme-emoji" id="rhymeEmoji">🐟</div>
+      <div class="rhyme-title" id="rhymeTitle">मछली जल की रानी है</div>
+      <div class="rhyme-lyrics" id="rhymeLyrics"></div>
+    </div>
+    <div class="rhyme-controls">
+      <button class="rhyme-btn btn-play-rhyme" id="playRhymeBtn" onclick="togglePlayRhyme()">▶️ Play Music & Rhyme</button>
+      <button class="rhyme-btn btn-stop-rhyme" onclick="stopRhymePlayback()">⏹️ Stop</button>
+    </div>
+  </div>
+
+  <!-- 3. 🎨 Magic Drawing Slate -->
+  <div id="slateArea">
+    <canvas id="slateCanvas"></canvas>
+    <div class="slate-tools">
+      <div class="swatch swatch-rainbow active" onclick="setBrush('rainbow', this)" title="Rainbow"></div>
+      <div class="swatch" style="background:#ef4444" onclick="setBrush('#ef4444', this)"></div>
+      <div class="swatch" style="background:#facc15" onclick="setBrush('#facc15', this)"></div>
+      <div class="swatch" style="background:#22c55e" onclick="setBrush('#22c55e', this)"></div>
+      <div class="swatch" style="background:#38bdf8" onclick="setBrush('#38bdf8', this)"></div>
+      <div class="swatch" style="background:#f472b6" onclick="setBrush('#f472b6', this)"></div>
+      <div class="swatch" style="background:#ffffff" onclick="setBrush('#ffffff', this)"></div>
+      <button class="slate-action" style="background:#f59e0b" onclick="cycleBrushSize()">🖌️ <span id="brushSizeLbl">M</span></button>
+      <button class="slate-action" style="background:#ef4444" onclick="clearSlate()">🧹 Saaf</button>
+    </div>
+  </div>
+
+  <!-- 4. Trace Mode (A-Z & 1-10) -->
   <div id="traceArea">
     <div id="traceBoard">
       <svg id="traceSvg" viewBox="0 0 280 250"></svg>
@@ -683,17 +623,17 @@
     <div id="countBox"></div>
   </div>
 
-  <!-- 2. Spelling Mode (Days & Months) -->
+  <!-- 5. Spelling Mode (Days & Months) -->
   <div id="spellArea">
     <div class="letters-row" id="lettersRow"></div>
   </div>
 
-  <!-- 3. Discovery Tap Mode -->
+  <!-- 6. Discovery Tap Mode (Swar, Vyanjan, Colors, Animals) -->
   <div id="discoverArea">
     <div class="discover-stage" id="discoverStage"></div>
   </div>
 
-  <!-- 4. Quiz Mode -->
+  <!-- 7. Quiz Mode -->
   <div id="quizArea">
     <div class="quiz-grid" id="quizGrid"></div>
   </div>
@@ -715,8 +655,27 @@
 <div id="settingsModal" class="modal-overlay" onclick="if(event.target===this) closeSettings()">
   <div class="modal-card">
     <div class="modal-head">
-      <h3>⚙️ Voice & App Settings</h3>
+      <h3>⚙️ Voice, Music & Parent Timer</h3>
       <button class="close-x" onclick="closeSettings()">✕</button>
+    </div>
+
+    <div class="setting-group">
+      <label>🎙️ Sound / Voice Mode (Irritation-free option):</label>
+      <select id="audioModeSelect" onchange="onAudioModeChange(this.value)">
+        <option value="HYBRID">✨ Real MP3 + Voice Fallback</option>
+        <option value="MP3_ONLY">🔇 Sirf Real MP3 + Soft Music (No Robotic Voice)</option>
+        <option value="TTS">🗣️ System Voice Only</option>
+      </select>
+    </div>
+
+    <div class="setting-group">
+      <label>⏱️ Screen-Time Lock (Parent Control):</label>
+      <select id="timerSelect" onchange="setScreenTimer(parseInt(this.value,10))">
+        <option value="0">Timer Off</option>
+        <option value="5">5 Minutes</option>
+        <option value="10">10 Minutes (Recommended)</option>
+        <option value="15">15 Minutes</option>
+      </select>
     </div>
 
     <div class="setting-group">
@@ -728,20 +687,13 @@
     </div>
 
     <div class="setting-group">
-      <label for="voiceSelect">Human Voice Chunein:</label>
+      <label for="voiceSelect">Phone Voice Chunein (Agar TTS ON hai):</label>
       <select id="voiceSelect" onchange="onVoiceSelectChange()"></select>
     </div>
 
     <div class="setting-group">
       <label for="rateRange">Bolne ki Speed: <span id="rateVal">0.96x</span></label>
       <input type="range" id="rateRange" min="0.75" max="1.15" step="0.03" value="0.96" oninput="onRateChange(this.value)">
-    </div>
-
-    <div class="setting-group">
-      <div class="toggle-row">
-        <span>🎙️ Custom MP3 Audio (<code>audio/</code>)</span>
-        <input type="checkbox" id="customAudioChk" onchange="toggleCustomAudio(this.checked)" style="width:20px;height:20px;">
-      </div>
     </div>
 
     <button class="test-voice-btn" onclick="testSelectedVoice()">🔊 Voice Test Karein</button>
@@ -757,6 +709,21 @@
     </div>
     <div class="sticker-info" id="stickerProgressText">Har 3 Stars par naya sticker unlock hota hai!</div>
     <div class="sticker-grid" id="stickerGrid"></div>
+  </div>
+</div>
+
+<!-- ===== SCREEN-TIME LOCK OVERLAY ===== -->
+<div id="lockOverlay">
+  <div class="lock-card">
+    <div class="lock-owl">🦉💤</div>
+    <h2 style="margin:0 0 6px 0;font-size:24px;">Time Over, <span id="lockChildName">Rashivi</span>!</h2>
+    <p style="margin:0 0 14px 0;font-size:15px;opacity:0.9;">Ab phone ko aaram karne do. Thodi der baad fir khelenge! 🌙</p>
+    <div style="background:rgba(0,0,0,0.25);padding:12px;border-radius:16px;">
+      <div style="font-size:13px;opacity:0.85;">Parent Unlock: <strong id="mathPrompt">4 + 5 = ?</strong></div>
+      <input type="number" id="mathAnswer" class="lock-input" placeholder="?">
+      <br>
+      <button class="unlock-btn" onclick="tryUnlock()">🔓 Unlock (+10 min)</button>
+    </div>
   </div>
 </div>
 
@@ -793,62 +760,90 @@ function installApp() {
   } else { showToast("Chrome ke ⋮ menu se 'Add to Home screen' chunein!"); }
 }
 
-// ===== 🍼 TODDLER MODE DATA (1-3 YEARS) =====
+// ===== DATA =====
 const TODDLER_CATS = [
   {
     id:"animals", label:"🦁 Animals",
     items:[
-      { en:"Dog",      hi:"कुत्ता",  hiPh:"डॉग, कुत्ता! भौं-भौं!",        emoji:"🐶" },
-      { en:"Cat",      hi:"बिल्ली",  hiPh:"कैट, बिल्ली! म्याऊँ-म्याऊँ!",   emoji:"🐱" },
-      { en:"Cow",      hi:"गाय",     hiPh:"काऊ, गाय! मूँ!",              emoji:"🐄" },
-      { en:"Lion",     hi:"शेर",     hiPh:"लायन, शेर! दहाड़ता है!",       emoji:"🦁" },
-      { en:"Elephant", hi:"हाथी",    hiPh:"एलीफैंट, हाथी!",              emoji:"🐘" },
-      { en:"Duck",     hi:"बत्तख",   hiPh:"डक, बत्तख! क्वैक-क्वैक!",     emoji:"🦆" },
-      { en:"Monkey",   hi:"बंदर",    hiPh:"मंकी, बंदर!",                 emoji:"🐒" },
-      { en:"Rabbit",   hi:"खरगोश",   hiPh:"रैबिट, खरगोश!",               emoji:"🐰" }
+      { en:"Dog",      hi:"कुत्ता",  hiPh:"डॉग, कुत्ता! भौं-भौं!",        emoji:"🐶", key:"dog" },
+      { en:"Cat",      hi:"बिल्ली",  hiPh:"कैट, बिल्ली! म्याऊँ-म्याऊँ!",   emoji:"🐱", key:"cat" },
+      { en:"Cow",      hi:"गाय",     hiPh:"काऊ, गाय! मूँ!",              emoji:"🐄", key:"cow" },
+      { en:"Lion",     hi:"शेर",     hiPh:"लायन, शेर! दहाड़ता है!",       emoji:"🦁", key:"lion" },
+      { en:"Elephant", hi:"हाथी",    hiPh:"एलीफैंट, हाथी!",              emoji:"🐘", key:"elephant" },
+      { en:"Duck",     hi:"बत्तख",   hiPh:"डक, बत्तख! क्वैक-क्वैक!",     emoji:"🦆", key:"duck" },
+      { en:"Monkey",   hi:"बंदर",    hiPh:"मंकी, बंदर!",                 emoji:"🐒", key:"monkey" },
+      { en:"Rabbit",   hi:"खरगोश",   hiPh:"रैबिट, खरगोश!",               emoji:"🐰", key:"rabbit" }
     ]
   },
   {
     id:"fruits", label:"🍎 Fruits",
     items:[
-      { en:"Apple",      hi:"सेब",     hiPh:"एप्पल, सेब!",        emoji:"🍎" },
-      { en:"Mango",      hi:"आम",      hiPh:"मैंगो, आम!",         emoji:"🥭" },
-      { en:"Banana",     hi:"केला",    hiPh:"बनाना, केला!",       emoji:"🍌" },
-      { en:"Grapes",     hi:"अंगूर",   hiPh:"ग्रेप्स, अंगूर!",     emoji:"🍇" },
-      { en:"Orange",     hi:"संतरा",   hiPh:"ऑरेंज, संतरा!",      emoji:"🍊" },
-      { en:"Watermelon", hi:"तरबूज",   hiPh:"वॉटरमेलन, तरबूज!",   emoji:"🍉" }
+      { en:"Apple",      hi:"सेब",     hiPh:"एप्पल, सेब!",        emoji:"🍎", key:"apple" },
+      { en:"Mango",      hi:"आम",      hiPh:"मैंगो, आम!",         emoji:"🥭", key:"mango" },
+      { en:"Banana",     hi:"केला",    hiPh:"बनाना, केला!",       emoji:"🍌", key:"banana" },
+      { en:"Grapes",     hi:"अंगूर",   hiPh:"ग्रेप्स, अंगूर!",     emoji:"🍇", key:"grapes" },
+      { en:"Orange",     hi:"संतरा",   hiPh:"ऑरेंज, संतरा!",      emoji:"🍊", key:"orange" },
+      { en:"Watermelon", hi:"तरबूज",   hiPh:"वॉटरमेलन, तरबूज!",   emoji:"🍉", key:"watermelon" }
     ]
   },
   {
     id:"colors", label:"🎨 Colors",
     items:[
-      { en:"Red",    hi:"लाल",    hiPh:"रेड, लाल रंग!",    hex:"#ef4444" },
-      { en:"Blue",   hi:"नीला",   hiPh:"ब्लू, नीला रंग!",  hex:"#2563eb" },
-      { en:"Yellow", hi:"पीला",   hiPh:"येलो, पीला रंग!",  hex:"#eab308" },
-      { en:"Green",  hi:"हरा",    hiPh:"ग्रीन, हरा रंग!",  hex:"#16a34a" },
-      { en:"Pink",   hi:"गुलाबी", hiPh:"पिंक, गुलाबी रंग!",hex:"#ec4899" },
-      { en:"Orange", hi:"नारंगी", hiPh:"ऑरेंज, नारंगी रंग!",hex:"#f97316" }
+      { en:"Red",    hi:"लाल",    hiPh:"रेड, लाल रंग!",    hex:"#ef4444", key:"red" },
+      { en:"Blue",   hi:"नीला",   hiPh:"ब्लू, नीला रंग!",  hex:"#2563eb", key:"blue" },
+      { en:"Yellow", hi:"पीला",   hiPh:"येलो, पीला रंग!",  hex:"#eab308", key:"yellow" },
+      { en:"Green",  hi:"हरा",    hiPh:"ग्रीन, हरा रंग!",  hex:"#16a34a", key:"green" },
+      { en:"Pink",   hi:"गुलाबी", hiPh:"पिंक, गुलाबी रंग!",hex:"#ec4899", key:"pink" },
+      { en:"Orange", hi:"नारंगी", hiPh:"ऑरेंज, नारंगी रंग!",hex:"#f97316", key:"orange_color" }
     ]
   },
   {
     id:"vehicles", label:"🚗 Vehicles",
     items:[
-      { en:"Car",       hi:"कार",       hiPh:"कार! पीं-पीं!",       emoji:"🚗" },
-      { en:"Bus",       hi:"बस",        hiPh:"बस!",                emoji:"🚌" },
-      { en:"Train",     hi:"रेलगाड़ी",  hiPh:"ट्रेन! छुक-छुक!",    emoji:"🚂" },
-      { en:"Airplane",  hi:"हवाई जहाज", hiPh:"एरोप्लेन, हवाई जहाज!",emoji:"✈️" },
-      { en:"Bicycle",   hi:"साइकिल",    hiPh:"साइकिल! ट्रिन-ट्रिन!",emoji:"🚲" }
+      { en:"Car",      hi:"कार",       hiPh:"कार! पीं-पीं!",        emoji:"🚗", key:"car" },
+      { en:"Bus",      hi:"बस",        hiPh:"बस!",                 emoji:"🚌", key:"bus" },
+      { en:"Train",    hi:"रेलगाड़ी",  hiPh:"ट्रेन! छुक-छुक!",     emoji:"🚂", key:"train" },
+      { en:"Airplane", hi:"हवाई जहाज", hiPh:"एरोप्लेन, हवाई जहाज!", emoji:"✈️", key:"airplane" },
+      { en:"Bicycle",  hi:"साइकिल",    hiPh:"साइकिल! ट्रिन-ट्रिन!", emoji:"🚲", key:"bicycle" }
     ]
   },
   {
     id:"nums", label:"🔢 1–5",
     items:[
-      { en:"1 — One",   hi:"एक",   hiPh:"वन, एक!",    emoji:"1️⃣" },
-      { en:"2 — Two",   hi:"दो",   hiPh:"टू, दो!",    emoji:"2️⃣" },
-      { en:"3 — Three", hi:"तीन",  hiPh:"थ्री, तीन!", emoji:"3️⃣" },
-      { en:"4 — Four",  hi:"चार",  hiPh:"फोर, चार!",  emoji:"4️⃣" },
-      { en:"5 — Five",  hi:"पाँच", hiPh:"फाइव, पाँच!",emoji:"5️⃣" }
+      { en:"1 — One",   hi:"एक",   hiPh:"वन, एक!",    emoji:"1️⃣", key:"1" },
+      { en:"2 — Two",   hi:"दो",   hiPh:"टू, दो!",    emoji:"2️⃣", key:"2" },
+      { en:"3 — Three", hi:"तीन",  hiPh:"थ्री, तीन!", emoji:"3️⃣", key:"3" },
+      { en:"4 — Four",  hi:"चार",  hiPh:"फोर, चार!",  emoji:"4️⃣", key:"4" },
+      { en:"5 — Five",  hi:"पाँच", hiPh:"फाइव, पाँच!",emoji:"5️⃣", key:"5" }
     ]
+  }
+];
+
+const RHYMES = [
+  {
+    key:"rhyme_machli", short:"🐟 मछली जल", title:"मछली जल की रानी है", emoji:"🐟",
+    lyrics:"मछली जल की रानी है,\nजीवन उसका पानी है।\nहाथ लगाओ तो डर जाएगी,\nबाहर निकालो तो मर जाएगी।",
+    melody:[[523,350],[587,350],[659,350],[659,350],[587,350],[523,350],[587,600],[523,350],[587,350],[659,350],[784,350],[659,350],[587,350],[523,650]]
+  },
+  {
+    key:"rhyme_twinkle", short:"⭐ Twinkle", title:"Twinkle Twinkle Little Star", emoji:"⭐",
+    lyrics:"Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky.",
+    melody:[[523,400],[523,400],[784,400],[784,400],[880,400],[880,400],[784,700],[698,400],[698,400],[659,400],[659,400],[587,400],[587,400],[523,700]]
+  },
+  {
+    key:"rhyme_lakdi", short:"🐴 लकड़ी की काठी", title:"लकड़ी की काठी", emoji:"🐴",
+    lyrics:"लकड़ी की काठी, काठी पे घोड़ा,\nघोड़े की दुम पे जो मारा हथौड़ा।\nदौड़ा दौड़ा दौड़ा घोड़ा,\nदुम उठा के दौड़ा!",
+    melody:[[659,300],[659,300],[784,300],[659,300],[587,300],[523,300],[587,500],[659,300],[784,300],[880,300],[784,300],[659,300],[587,300],[523,600]]
+  },
+  {
+    key:"rhyme_chanda", short:"🌙 चंदा मामा", title:"चंदा मामा दूर के", emoji:"🌙",
+    lyrics:"चंदा मामा दूर के,\nपुए पकाएँ बूर के।\nआप खाएँ थाली में,\nमुन्ने को दें प्याली में!",
+    melody:[[523,420],[659,420],[784,420],[659,420],[587,420],[659,420],[523,650],[523,420],[659,420],[784,420],[880,420],[784,420],[659,420],[523,700]]
+  },
+  {
+    key:"rhyme_baa", short:"🐑 Baa Baa", title:"Baa Baa Black Sheep", emoji:"🐑",
+    lyrics:"Baa, baa, black sheep,\nHave you any wool?\nYes sir, yes sir,\nThree bags full!",
+    melody:[[523,400],[523,400],[784,400],[784,400],[880,260],[987,260],[1046,260],[880,260],[784,650],[698,400],[698,400],[659,400],[659,400],[587,400],[587,400],[523,650]]
   }
 ];
 
@@ -941,6 +936,45 @@ const HINDI_SWAR = [
   { ch:"अः",word:"खाली",  en:"Aha!",        emoji:"✨", speak:"अः खाली, बच्चों बजाओ ताली!" }
 ];
 
+const HINDI_VYANJAN = [
+  { ch:"क", word:"कबूतर",  en:"Pigeon",    emoji:"🕊️", speak:"क से कबूतर" },
+  { ch:"ख", word:"खरगोश",  en:"Rabbit",    emoji:"🐰", speak:"ख से खरगोश" },
+  { ch:"ग", word:"गमला",   en:"Flowerpot", emoji:"🪴", speak:"ग से गमला" },
+  { ch:"घ", word:"घड़ी",   en:"Clock",     emoji:"⏰", speak:"घ से घड़ी" },
+  { ch:"ङ", word:"खाली",   en:"Empty",     emoji:"✨", speak:"ङ खाली" },
+  { ch:"च", word:"चम्मच",  en:"Spoon",     emoji:"🥄", speak:"च से चम्मच" },
+  { ch:"छ", word:"छाता",   en:"Umbrella",  emoji:"☂️", speak:"छ से छाता" },
+  { ch:"ज", word:"जहाज",   en:"Ship",      emoji:"🚢", speak:"ज से जहाज" },
+  { ch:"झ", word:"झंडा",   en:"Flag",      emoji:"🇮🇳", speak:"झ से झंडा" },
+  { ch:"ञ", word:"खाली",   en:"Empty",     emoji:"✨", speak:"ञ खाली" },
+  { ch:"ट", word:"टमाटर",  en:"Tomato",    emoji:"🍅", speak:"ट से टमाटर" },
+  { ch:"ठ", word:"ठेला",   en:"Cart",      emoji:"🛒", speak:"ठ से ठेला" },
+  { ch:"ड", word:"डमरू",   en:"Drum",      emoji:"🥁", speak:"ड से डमरू" },
+  { ch:"ढ", word:"ढोलक",   en:"Dholak",    emoji:"🪘", speak:"ढ से ढोलक" },
+  { ch:"ण", word:"खाली",   en:"Empty",     emoji:"✨", speak:"ण खाली" },
+  { ch:"त", word:"तरबूज",  en:"Watermelon",emoji:"🍉", speak:"त से तरबूज" },
+  { ch:"थ", word:"थर्मस",  en:"Thermos",   emoji:"🧴", speak:"थ से थर्मस" },
+  { ch:"द", word:"दवात",   en:"Inkpot",    emoji:"🖋️", speak:"द से दवात" },
+  { ch:"ध", word:"धनुष",   en:"Bow",       emoji:"🏹", speak:"ध से धनुष" },
+  { ch:"न", word:"नल",     en:"Tap",       emoji:"🚰", speak:"न से नल" },
+  { ch:"प", word:"पतंग",   en:"Kite",      emoji:"🪁", speak:"प से पतंग" },
+  { ch:"फ", word:"फल",     en:"Fruits",    emoji:"🍇", speak:"फ से फल" },
+  { ch:"ब", word:"बत्तख",  en:"Duck",      emoji:"🦆", speak:"ब से बत्तख" },
+  { ch:"भ", word:"भालू",   en:"Bear",      emoji:"🐻", speak:"भ से भालू" },
+  { ch:"म", word:"मछली",   en:"Fish",      emoji:"🐟", speak:"म से मछली" },
+  { ch:"य", word:"यज्ञ",   en:"Yagya",     emoji:"🔥", speak:"य से यज्ञ" },
+  { ch:"र", word:"रथ",     en:"Chariot",   emoji:"🛞", speak:"र से रथ" },
+  { ch:"ल", word:"लट्टू",  en:"Spinning Top",emoji:"🪀",speak:"ल से लट्टू" },
+  { ch:"व", word:"वन",     en:"Forest",    emoji:"🌳", speak:"व से वन" },
+  { ch:"श", word:"शेर",    en:"Lion",      emoji:"🦁", speak:"श से शेर" },
+  { ch:"ष", word:"षट्कोण", en:"Hexagon",   emoji:"⬡",  speak:"ष से षट्कोण" },
+  { ch:"स", word:"सूरज",   en:"Sun",       emoji:"☀️", speak:"स से सूरज" },
+  { ch:"ह", word:"हाथी",   en:"Elephant",  emoji:"🐘", speak:"ह से हाथी" },
+  { ch:"क्ष",word:"क्षत्रिय",en:"Warrior",  emoji:"🛡️", speak:"क्ष से क्षत्रिय" },
+  { ch:"त्र",word:"त्रिशूल", en:"Trident",   emoji:"🔱", speak:"त्र से त्रिशूल" },
+  { ch:"ज्ञ",word:"ज्ञानी",  en:"Scholar",   emoji:"🎓", speak:"ज्ञ से ज्ञानी" }
+];
+
 const COLORS_SHAPES = [
   { ch:"Red",      hi:"लाल",    hiPh:"रेड, लाल रंग",      emoji:"🍎", hex:"#ef4444", shape:"circle",   ex:"लाल सेब" },
   { ch:"Blue",     hi:"नीला",   hiPh:"ब्लू, नीला रंग",    emoji:"🐳", hex:"#2563eb", shape:"circle",   ex:"नीला आसमान" },
@@ -977,12 +1011,13 @@ const STICKERS = [
   { icon:"🛸", name:"Spaceship", req:35 }, { icon:"🏆", name:"Champion",  req:40 }
 ];
 
-// ===== STATE & PERSISTENCE =====
+// ===== STATE =====
 let gameMode = "toddler";
 let currentIdx = 0;
 let currentStep = 0;
 let toddlerCatIdx = 0;
 let toddlerItemIdx = 0;
+let rhymeIdx = 0;
 let activeCheckpoints = [];
 let isDragging = false;
 let quizTarget = null;
@@ -993,12 +1028,17 @@ let langMode = localStorage.getItem("ktl_lang") || "HI+EN";
 let childName = localStorage.getItem("ktl_name") || "Rashivi";
 let speechRate = parseFloat(localStorage.getItem("ktl_rate") || "0.96");
 let selectedVoiceURI = localStorage.getItem("ktl_voice") || "AUTO";
-let useCustomAudio = localStorage.getItem("ktl_custom_audio") === "1";
+let audioMode = localStorage.getItem("ktl_audio_mode") || "HYBRID"; // HYBRID | MP3_ONLY | TTS
+let timerMinutes = parseInt(localStorage.getItem("ktl_timer_min") || "0", 10);
 let quizScore = parseInt(localStorage.getItem("ktl_quiz") || "0", 10);
-let completed = JSON.parse(localStorage.getItem("ktl_done") || '{"abc":[],"hindi":[],"nums":[],"days":[],"months":[],"colors":[],"animals":[]}');
-["abc","hindi","nums","days","months","colors","animals"].forEach(k => { if (!completed[k]) completed[k] = []; });
+let completed = JSON.parse(localStorage.getItem("ktl_done") || '{}');
+["abc","hindi","vyanjan","nums","days","months","colors","animals"].forEach(k => { if (!completed[k]) completed[k] = []; });
+
 let prevStickerCount = 0;
 let audioCtx = null;
+let bgmOn = false;
+let bgmAudio = null;
+let bgmInterval = null;
 
 document.getElementById("childNameInput").value = childName;
 document.getElementById("childNameBadge").textContent = childName;
@@ -1009,13 +1049,14 @@ function saveState() {
   localStorage.setItem("ktl_lang", langMode);
   localStorage.setItem("ktl_rate", speechRate);
   localStorage.setItem("ktl_voice", selectedVoiceURI);
-  localStorage.setItem("ktl_custom_audio", useCustomAudio ? "1" : "0");
+  localStorage.setItem("ktl_audio_mode", audioMode);
+  localStorage.setItem("ktl_timer_min", String(timerMinutes));
   localStorage.setItem("ktl_done", JSON.stringify(completed));
   localStorage.setItem("ktl_quiz", String(quizScore));
 }
 
 function getTotalStars() {
-  return Object.values(completed).reduce((sum, arr) => sum + arr.length, 0) + quizScore;
+  return Object.values(completed).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0) + quizScore;
 }
 function getUnlockedStickerCount(stars) { return STICKERS.filter(s => stars >= s.req).length; }
 function updateTotalStars(checkUnlock = true) {
@@ -1031,25 +1072,82 @@ function updateTotalStars(checkUnlock = true) {
   prevStickerCount = unlocked;
 }
 
-// ===== HAND GUIDE TIMER =====
-function resetHintTimer() {
-  clearTimeout(hintTimer);
-  ["traceBoard","lettersRow","discoverStage"].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.classList.remove("show-hint");
-  });
-  if (gameMode === "quiz" || gameMode === "toddler") return;
-  hintTimer = setTimeout(() => {
-    if (gameMode === "abc" || gameMode === "nums") document.getElementById("traceBoard").classList.add("show-hint");
-    else if (gameMode === "days" || gameMode === "months") document.getElementById("lettersRow").classList.add("show-hint");
-    else document.getElementById("discoverStage").classList.add("show-hint");
-  }, 4000);
+// ===== ⏱️ SCREEN-TIME LOCK TIMER =====
+let timerSecLeft = 0;
+let timerInterval = null;
+let unlockAns = 9;
+
+function setScreenTimer(mins) {
+  timerMinutes = mins;
+  saveState();
+  startScreenTimer(mins);
+  showToast(mins > 0 ? `⏱️ Screen-Time Lock: ${mins} minute set!` : "⏱️ Screen-Time Lock OFF");
 }
 
-// ===== VOICE + CUSTOM MP3 ENGINE =====
+function startScreenTimer(mins) {
+  clearInterval(timerInterval);
+  const badge = document.getElementById("timerBadge");
+  if (!mins || mins <= 0) {
+    badge.style.display = "none";
+    return;
+  }
+  timerSecLeft = mins * 60;
+  badge.style.display = "inline-flex";
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    if (document.getElementById("welcomeScreen").style.display !== "none") return;
+    timerSecLeft--;
+    updateTimerUI();
+    if (timerSecLeft <= 0) {
+      clearInterval(timerInterval);
+      triggerScreenLock();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const m = Math.floor(timerSecLeft / 60);
+  const s = timerSecLeft % 60;
+  document.getElementById("timerBadge").textContent = `⏱️ ${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+function triggerScreenLock() {
+  stopAllActivities();
+  if (bgmOn) toggleBGM();
+  const a = 2 + Math.floor(Math.random() * 5);
+  const b = 2 + Math.floor(Math.random() * 5);
+  unlockAns = a + b;
+  document.getElementById("lockChildName").textContent = childName;
+  document.getElementById("mathPrompt").textContent = `${a} + ${b} = ?`;
+  document.getElementById("mathAnswer").value = "";
+  document.getElementById("lockOverlay").style.display = "flex";
+  speakSmooth(langMode === "HI+EN" ? `बाय बाय ${childName}! अब थोड़ी देर आराम करते हैं!` : `Bye bye ${childName}! Time to rest now!`, true, "bye");
+}
+
+function tryUnlock() {
+  const val = parseInt(document.getElementById("mathAnswer").value, 10);
+  if (val === unlockAns) {
+    document.getElementById("lockOverlay").style.display = "none";
+    startScreenTimer(10);
+    showToast("🔓 Unlocked for 10 more minutes!");
+  } else {
+    showToast("Galat jawab — dobara try karein");
+  }
+}
+if (timerMinutes > 0) startScreenTimer(timerMinutes);
+
+// ===== AUDIO ENGINE (REAL MP3 + GENTLE MUSIC + TTS) =====
 let allVoices = [];
 let activeUtter = null;
 let currentMp3 = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+}
 
 function loadVoices() {
   if (!("speechSynthesis" in window)) return;
@@ -1091,7 +1189,15 @@ function resolveVoice() {
 
 function speakSmooth(text, interrupt = true, audioKey = null) {
   if (currentMp3) { currentMp3.pause(); currentMp3 = null; }
-  if (useCustomAudio && audioKey) {
+  if (audioMode === "MP3_ONLY") {
+    if (audioKey) {
+      const mp3 = new Audio(`audio/${audioKey}.mp3`);
+      currentMp3 = mp3;
+      mp3.play().catch(() => {}); // Silently skip robotic TTS!
+    }
+    return;
+  }
+  if (audioMode === "HYBRID" && audioKey) {
     const mp3 = new Audio(`audio/${audioKey}.mp3`);
     currentMp3 = mp3;
     mp3.play().catch(() => runTTS(text, interrupt));
@@ -1113,40 +1219,68 @@ function runTTS(text, interrupt = true) {
   window.speechSynthesis.speak(u);
 }
 
-// ===== TACTILE SOUNDS =====
-function initAudio() {
-  if (!audioCtx) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) audioCtx = new AC();
+// Soft Background Lullaby Music (tries audio/bgm.mp3 first, else gentle music-box notes)
+function toggleBGM() {
+  initAudio();
+  bgmOn = !bgmOn;
+  const btn = document.getElementById("bgmBtn");
+  btn.classList.toggle("on", bgmOn);
+  if (bgmOn) {
+    bgmAudio = new Audio("audio/bgm.mp3");
+    bgmAudio.loop = true;
+    bgmAudio.volume = 0.25;
+    bgmAudio.play().catch(() => {
+      // Gentle Web Audio lullaby loop
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46];
+      let idx = 0;
+      bgmInterval = setInterval(() => {
+        if (!bgmOn || !audioCtx) return;
+        playSoftTone(notes[idx++ % notes.length], 0.045, 0.45);
+      }, 650);
+    });
+    showToast("🎵 Soft Music ON");
+  } else {
+    if (bgmAudio) { bgmAudio.pause(); bgmAudio = null; }
+    clearInterval(bgmInterval);
+    showToast("🔇 Music OFF");
   }
-  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
 }
-function playMarimba(step) {
+
+function playSoftTone(freq, vol = 0.14, dur = 0.28) {
   initAudio();
   if (!audioCtx) return;
-  const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   osc.type = "sine";
-  osc.frequency.setValueAtTime(scale[step % scale.length], audioCtx.currentTime);
-  gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
   osc.connect(gain); gain.connect(audioCtx.destination);
-  osc.start(); osc.stop(audioCtx.currentTime + 0.18);
+  osc.start(); osc.stop(audioCtx.currentTime + dur);
 }
-function playFanfare() {
+
+function playMarimba(step) {
+  const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
+  playSoftTone(scale[step % scale.length], 0.16, 0.2);
+}
+
+function playPopSound() {
   initAudio();
   if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(420, audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(1100, audioCtx.currentTime + 0.08);
+  gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(); osc.stop(audioCtx.currentTime + 0.09);
+}
+
+function playFanfare() {
   [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(f, audioCtx.currentTime + i * 0.085);
-    gain.gain.setValueAtTime(0.18, audioCtx.currentTime + i * 0.085);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.085 + 0.32);
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(audioCtx.currentTime + i * 0.085);
-    osc.stop(audioCtx.currentTime + i * 0.085 + 0.32);
+    setTimeout(() => playSoftTone(f, 0.15, 0.3), i * 85);
   });
 }
 
@@ -1156,28 +1290,45 @@ function setBuddy(msg, jump = false) {
   if (jump) { av.classList.remove("bounce"); void av.offsetWidth; av.classList.add("bounce"); }
 }
 
+// ===== HAND GUIDE TIMER =====
+function resetHintTimer() {
+  clearTimeout(hintTimer);
+  ["traceBoard","lettersRow","discoverStage"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("show-hint");
+  });
+  if (["quiz","toddler","balloon","rhymes","slate"].includes(gameMode)) return;
+  hintTimer = setTimeout(() => {
+    if (gameMode === "abc" || gameMode === "nums") document.getElementById("traceBoard").classList.add("show-hint");
+    else if (gameMode === "days" || gameMode === "months") document.getElementById("lettersRow").classList.add("show-hint");
+    else document.getElementById("discoverStage").classList.add("show-hint");
+  }, 4000);
+}
+
+function stopAllActivities() {
+  clearTimeout(hintTimer);
+  stopBalloonLoop();
+  stopRhymePlayback();
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (currentMp3) { currentMp3.pause(); currentMp3 = null; }
+}
+
 // ===== NAVIGATION =====
 function startGame(mode) {
   const val = document.getElementById("childNameInput").value.trim();
   if (val) childName = val;
   document.getElementById("childNameBadge").textContent = childName;
   saveState();
+  stopAllActivities();
   gameMode = mode;
   currentIdx = 0;
   document.getElementById("welcomeScreen").style.display = "none";
   initAudio();
   renderCurrent();
-
-  if (mode === "toddler") {
-    speakSmooth(langMode === "HI+EN" ? `नमस्ते ${childName}! पिक्चर पर टच करो!` : `Hello ${childName}! Tap the big picture!`, true);
-  } else if (mode !== "quiz") {
-    speakSmooth(langMode === "HI+EN" ? `नमस्ते ${childName}! चलो साथ में मज़ेदार खेल खेलते हैं!` : `Hello ${childName}! Let's play and learn together!`, true);
-  }
 }
 
 function goHome() {
-  clearTimeout(hintTimer);
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  stopAllActivities();
   updateTotalStars(false);
   document.getElementById("welcomeScreen").style.display = "flex";
 }
@@ -1185,6 +1336,7 @@ function goHome() {
 function getCurrentList() {
   if (gameMode === "abc") return ALPHABETS;
   if (gameMode === "hindi") return HINDI_SWAR;
+  if (gameMode === "vyanjan") return HINDI_VYANJAN;
   if (gameMode === "nums") return NUMBERS;
   if (gameMode === "days") return DAYS;
   if (gameMode === "months") return MONTHS;
@@ -1195,68 +1347,72 @@ function getCurrentList() {
 function speakCurrentItem(isCelebration) {
   if (gameMode === "toddler") { tapToddlerCard(); return; }
   if (gameMode === "quiz") { speakQuizPrompt(); return; }
+  if (gameMode === "rhymes") { togglePlayRhyme(); return; }
+  if (gameMode === "balloon" || gameMode === "slate") return;
+
   const item = getCurrentList()[currentIdx];
   const pHi = [`शाबाश ${childName}! बहुत बढ़िया!`, `वाह ${childName}! तुम तो बहुत स्मार्ट हो!`, `अरे वाह ${childName}! कमाल कर दिया!`][currentIdx % 3];
   const pEn = [`Wonderful ${childName}!`, `Great job ${childName}, you are so smart!`, `Awesome ${childName}!`][currentIdx % 3];
-  const key = item.en || item.ch;
+  const key = (item.en || item.ch).toLowerCase();
 
   if (gameMode === "abc" || gameMode === "nums") {
     if (langMode === "HI+EN") {
       const core = `${item.hiPh}, ${item.hi}!`;
-      speakSmooth(isCelebration ? `${pHi} ${core} अब तुम बोलो ${childName}, ${item.hiPh}!` : core, true, isCelebration ? null : key);
+      speakSmooth(isCelebration ? `${pHi} ${core}` : core, true, key);
     } else {
       const core = gameMode === "abc" ? `${item.ch} for ${item.word}!` : `Number ${item.ch}, ${item.word}!`;
-      speakSmooth(isCelebration ? `${pEn} ${core} Now say it ${childName}!` : core, true, isCelebration ? null : key);
+      speakSmooth(isCelebration ? `${pEn} ${core}` : core, true, key);
     }
-  } else if (gameMode === "hindi") {
-    speakSmooth(isCelebration ? `${pHi} ${item.speak}! अब तुम बोलो ${childName}, ${item.speak}!` : item.speak, true, isCelebration ? null : key);
+  } else if (gameMode === "hindi" || gameMode === "vyanjan") {
+    speakSmooth(isCelebration ? `${pHi} ${item.speak}!` : item.speak, true, item.ch);
   } else if (gameMode === "colors") {
     const core = langMode === "HI+EN" ? `${item.hiPh}! जैसे ${item.ex}!` : `${item.ch}!`;
-    speakSmooth(isCelebration ? `${langMode === "HI+EN" ? pHi : pEn} ${core}` : core, true, isCelebration ? null : key);
+    speakSmooth(isCelebration ? `${langMode === "HI+EN" ? pHi : pEn} ${core}` : core, true, key);
   } else if (gameMode === "animals") {
     const core = langMode === "HI+EN" ? `${item.hiPh}! ${item.factHi}` : `${item.ch}! ${item.factEn}`;
-    speakSmooth(isCelebration ? `${langMode === "HI+EN" ? pHi : pEn} ${core}` : core, true, isCelebration ? null : key);
+    speakSmooth(isCelebration ? `${langMode === "HI+EN" ? pHi : pEn} ${core}` : core, true, key);
   } else {
     const proper = item.en.charAt(0) + item.en.slice(1).toLowerCase();
-    if (langMode === "HI+EN") {
-      speakSmooth(isCelebration ? `${pHi} ${item.hiPh}! अब तुम बोलो ${childName}, ${item.hiPh}!` : `${item.hiPh}!`, true, isCelebration ? null : key);
-    } else {
-      speakSmooth(isCelebration ? `${pEn} ${proper}! Now repeat after me ${childName}, ${proper}!` : `${proper}!`, true, isCelebration ? null : key);
-    }
+    speakSmooth(langMode === "HI+EN" ? (isCelebration ? `${pHi} ${item.hiPh}!` : `${item.hiPh}!`) : (isCelebration ? `${pEn} ${proper}!` : `${proper}!`), true, key);
   }
 }
 
 // ===== RENDER ROUTER =====
 function renderCurrent() {
+  stopBalloonLoop();
+  stopRhymePlayback();
   currentStep = 0;
   document.getElementById("celebrateBar").style.display = "none";
   updateTotalStars(false);
 
-  const isToddler  = (gameMode === "toddler");
-  const isTrace    = (gameMode === "abc" || gameMode === "nums");
-  const isSpell    = (gameMode === "days" || gameMode === "months");
-  const isDiscover = (gameMode === "hindi" || gameMode === "colors" || gameMode === "animals");
-  const isQuiz     = (gameMode === "quiz");
+  const areas = {
+    toddler: "toddlerArea", balloon: "balloonArea", rhymes: "rhymesArea", slate: "slateArea",
+    abc: "traceArea", nums: "traceArea", days: "spellArea", months: "spellArea",
+    hindi: "discoverArea", vyanjan: "discoverArea", colors: "discoverArea", animals: "discoverArea", quiz: "quizArea"
+  };
+  ["toddlerArea","balloonArea","rhymesArea","slateArea","traceArea","spellArea","discoverArea","quizArea"].forEach(id => {
+    document.getElementById(id).style.display = (areas[gameMode] === id) ? "flex" : "none";
+  });
 
-  document.getElementById("standardHeader").style.display = isToddler  ? "none" : "flex";
-  document.getElementById("toddlerArea").style.display    = isToddler  ? "flex" : "none";
-  document.getElementById("traceArea").style.display      = isTrace    ? "flex" : "none";
-  document.getElementById("spellArea").style.display      = isSpell    ? "flex" : "none";
-  document.getElementById("discoverArea").style.display   = isDiscover ? "flex" : "none";
-  document.getElementById("quizArea").style.display       = isQuiz     ? "flex" : "none";
-  document.getElementById("controlsBar").style.display    = (isQuiz || isToddler) ? "none" : "flex";
-  document.getElementById("selectorBar").style.display    = (isQuiz || isToddler) ? "none" : "flex";
+  const hideStdHeader = ["toddler","rhymes","slate"].includes(gameMode);
+  const hideNav = ["toddler","balloon","rhymes","slate","quiz"].includes(gameMode);
+  document.getElementById("standardHeader").style.display = hideStdHeader ? "none" : "flex";
+  document.getElementById("controlsBar").style.display    = hideNav ? "none" : "flex";
+  document.getElementById("selectorBar").style.display    = hideNav ? "none" : "flex";
 
-  if (isToddler) renderToddlerMode();
-  else if (isTrace) renderTraceGame();
-  else if (isSpell) renderSpellGame();
-  else if (isDiscover) renderDiscoverGame();
-  else renderQuizRound();
+  if (gameMode === "toddler") renderToddlerMode();
+  else if (gameMode === "balloon") startBalloonGame();
+  else if (gameMode === "rhymes") renderRhymesMode();
+  else if (gameMode === "slate") initSlateMode();
+  else if (gameMode === "abc" || gameMode === "nums") renderTraceGame();
+  else if (gameMode === "days" || gameMode === "months") renderSpellGame();
+  else if (gameMode === "quiz") renderQuizRound();
+  else renderDiscoverGame();
 
-  if (!isQuiz && !isToddler) { renderSelectorBar(); resetHintTimer(); }
+  if (!hideNav) { renderSelectorBar(); resetHintTimer(); }
 }
 
-// --- 0. 🍼 TODDLER MODE ---
+// --- 🍼 TODDLER MODE ---
 function renderToddlerMode() {
   const catsEl = document.getElementById("toddlerCats");
   catsEl.innerHTML = "";
@@ -1267,58 +1423,225 @@ function renderToddlerMode() {
     b.onclick = () => { toddlerCatIdx = i; toddlerItemIdx = 0; renderToddlerMode(); tapToddlerCard(); };
     catsEl.appendChild(b);
   });
-
-  const cat = TODDLER_CATS[toddlerCatIdx];
-  const item = cat.items[toddlerItemIdx];
-  const vis = document.getElementById("toddlerVisual");
-  if (item.hex) {
-    vis.innerHTML = `<div class="t-giant-color" style="background:${item.hex}"></div>`;
-  } else {
-    vis.innerHTML = `<div class="t-giant-emoji">${item.emoji}</div>`;
-  }
+  const item = TODDLER_CATS[toddlerCatIdx].items[toddlerItemIdx];
+  document.getElementById("toddlerVisual").innerHTML = item.hex
+    ? `<div class="t-giant-color" style="background:${item.hex}"></div>`
+    : `<div class="t-giant-emoji">${item.emoji}</div>`;
   document.getElementById("toddlerEn").textContent = item.en;
   document.getElementById("toddlerHi").textContent = item.hi;
   setBuddy(`${childName}, picture par touch karo!`, false);
 }
-
 function tapToddlerCard() {
-  const cat = TODDLER_CATS[toddlerCatIdx];
-  const item = cat.items[toddlerItemIdx];
+  const item = TODDLER_CATS[toddlerCatIdx].items[toddlerItemIdx];
   const card = document.getElementById("toddlerCard");
-  card.classList.remove("pop");
-  void card.offsetWidth;
-  card.classList.add("pop");
+  card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
   playMarimba(toddlerItemIdx);
-  launchConfetti(28);
+  launchConfetti(26);
   setBuddy(`Waah ${childName}! ${item.en} (${item.hi})!`, true);
-  const speech = langMode === "HI+EN" ? `${item.hiPh} शाबाश ${childName}!` : `${item.en}! Good job ${childName}!`;
-  speakSmooth(speech, true, item.en);
+  speakSmooth(langMode === "HI+EN" ? `${item.hiPh} शाबाश ${childName}!` : `${item.en}! Good job ${childName}!`, true, item.key);
 }
-
-function prevToddler() {
-  const len = TODDLER_CATS[toddlerCatIdx].items.length;
-  toddlerItemIdx = (toddlerItemIdx - 1 + len) % len;
-  renderToddlerMode();
-  tapToddlerCard();
-}
-function nextToddler() {
-  const len = TODDLER_CATS[toddlerCatIdx].items.length;
-  toddlerItemIdx = (toddlerItemIdx + 1) % len;
-  renderToddlerMode();
-  tapToddlerCard();
-}
-
-// Swipe support on Toddler giant card
+function prevToddler() { const len = TODDLER_CATS[toddlerCatIdx].items.length; toddlerItemIdx = (toddlerItemIdx - 1 + len) % len; renderToddlerMode(); tapToddlerCard(); }
+function nextToddler() { const len = TODDLER_CATS[toddlerCatIdx].items.length; toddlerItemIdx = (toddlerItemIdx + 1) % len; renderToddlerMode(); tapToddlerCard(); }
 let swipeStartX = 0;
-const tCard = document.getElementById("toddlerCard");
-tCard.addEventListener("touchstart", e => { swipeStartX = e.touches[0].clientX; }, { passive: true });
-tCard.addEventListener("touchend", e => {
+document.getElementById("toddlerCard").addEventListener("touchstart", e => { swipeStartX = e.touches[0].clientX; }, { passive:true });
+document.getElementById("toddlerCard").addEventListener("touchend", e => {
   const dx = e.changedTouches[0].clientX - swipeStartX;
-  if (dx > 55) prevToddler();
-  else if (dx < -55) nextToddler();
-}, { passive: true });
+  if (dx > 55) prevToddler(); else if (dx < -55) nextToddler();
+}, { passive:true });
 
-// --- 1. TRACE MODE ---
+// --- 🎈 BALLOON POP MODE ---
+let balloonRaf = null;
+let balloonSpawnInt = null;
+let balloons = [];
+let popCount = 0;
+
+function startBalloonGame() {
+  popCount = 0;
+  balloons = [];
+  const stage = document.getElementById("balloonStage");
+  stage.innerHTML = "";
+  document.getElementById("visualEmoji").textContent = "🎈";
+  document.getElementById("visualLabel").textContent = "Balloon Pop!";
+  document.getElementById("visualSub").textContent = "Gubbare par touch karke phodo";
+  document.getElementById("stepCounter").textContent = "🎈 0";
+  setBuddy(`${childName}, udte gubbare phodo!`, true);
+
+  const bColors = ["#ef4444","#f59e0b","#10b981","#3b82f6","#a855f7","#ec4899"];
+  const labels = ["A","B","C","D","E","1","2","3","4","5","🍎","🦁","⭐","🚗","🦋"];
+
+  function spawnBalloon() {
+    if (gameMode !== "balloon" || balloons.length > 7) return;
+    const el = document.createElement("div");
+    el.className = "balloon";
+    const lbl = labels[Math.floor(Math.random() * labels.length)];
+    el.textContent = lbl;
+    el.style.background = bColors[Math.floor(Math.random() * bColors.length)];
+    const x = 15 + Math.random() * (stage.clientWidth - 85);
+    const y = stage.clientHeight + 20;
+    const speed = 1.0 + Math.random() * 1.1;
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    const obj = { el, x, y, speed, lbl };
+    el.addEventListener("pointerdown", () => {
+      playPopSound();
+      const burst = document.createElement("div");
+      burst.className = "pop-burst";
+      burst.textContent = "💥";
+      burst.style.left = (obj.x + 12) + "px";
+      burst.style.top = (obj.y + 10) + "px";
+      stage.appendChild(burst);
+      setTimeout(() => burst.remove(), 450);
+      el.remove();
+      balloons = balloons.filter(b => b !== obj);
+      popCount++;
+      document.getElementById("stepCounter").textContent = `🎈 ${popCount}`;
+      if (/^[A-Z]$/.test(lbl)) speakSmooth(langMode === "HI+EN" ? LETTER_HI[lbl] : lbl, true, lbl.toLowerCase());
+      else if (/^[1-5]$/.test(lbl)) speakSmooth(lbl, true, lbl);
+      if (popCount % 5 === 0) { quizScore++; saveState(); updateTotalStars(true); launchConfetti(35); }
+    });
+    stage.appendChild(el);
+    balloons.push(obj);
+  }
+
+  spawnBalloon();
+  balloonSpawnInt = setInterval(spawnBalloon, 1050);
+  function loop() {
+    if (gameMode !== "balloon") return;
+    balloons.forEach(b => {
+      b.y -= b.speed;
+      b.el.style.top = b.y + "px";
+      if (b.y < -95) { b.el.remove(); b.dead = true; }
+    });
+    balloons = balloons.filter(b => !b.dead);
+    balloonRaf = requestAnimationFrame(loop);
+  }
+  balloonRaf = requestAnimationFrame(loop);
+}
+
+function stopBalloonLoop() {
+  cancelAnimationFrame(balloonRaf);
+  clearInterval(balloonSpawnInt);
+  balloons = [];
+}
+
+// --- 🎵 RHYMES & SONGS PLAYER ---
+let rhymePlaying = false;
+let rhymeAudio = null;
+let rhymeTimers = [];
+
+function renderRhymesMode() {
+  const tabs = document.getElementById("rhymeTabs");
+  tabs.innerHTML = "";
+  RHYMES.forEach((r, i) => {
+    const b = document.createElement("button");
+    b.className = "rhyme-tab" + (i === rhymeIdx ? " active" : "");
+    b.textContent = r.short;
+    b.onclick = () => { stopRhymePlayback(); rhymeIdx = i; renderRhymesMode(); };
+    tabs.appendChild(b);
+  });
+  const r = RHYMES[rhymeIdx];
+  document.getElementById("rhymeEmoji").textContent = r.emoji;
+  document.getElementById("rhymeTitle").textContent = r.title;
+  document.getElementById("rhymeLyrics").textContent = r.lyrics;
+  setBuddy(`${childName}, Play dabao aur gaana suno! 🎵`, false);
+}
+
+function togglePlayRhyme() {
+  if (rhymePlaying) { stopRhymePlayback(); return; }
+  initAudio();
+  const r = RHYMES[rhymeIdx];
+  rhymePlaying = true;
+  document.getElementById("playRhymeBtn").textContent = "⏸️ Playing...";
+  document.getElementById("rhymeEmoji").classList.add("dancing");
+
+  // Try real sung MP3 first (audio/rhyme_machli.mp3 etc.)
+  rhymeAudio = new Audio(`audio/${r.key}.mp3`);
+  rhymeAudio.onended = () => stopRhymePlayback();
+  rhymeAudio.play().catch(() => {
+    // Pleasant Music-Box Melody (Zero robotic irritation!)
+    let t = 0;
+    r.melody.forEach(([freq, dur]) => {
+      const id = setTimeout(() => { if (rhymePlaying) playSoftTone(freq, 0.16, dur / 1000); }, t);
+      rhymeTimers.push(id);
+      t += dur;
+    });
+    const endId = setTimeout(() => stopRhymePlayback(), t + 300);
+    rhymeTimers.push(endId);
+  });
+}
+
+function stopRhymePlayback() {
+  rhymePlaying = false;
+  if (rhymeAudio) { rhymeAudio.pause(); rhymeAudio = null; }
+  rhymeTimers.forEach(id => clearTimeout(id));
+  rhymeTimers = [];
+  const btn = document.getElementById("playRhymeBtn");
+  if (btn) btn.textContent = "▶️ Play Music & Rhyme";
+  const em = document.getElementById("rhymeEmoji");
+  if (em) em.classList.remove("dancing");
+}
+
+// --- 🎨 MAGIC DRAWING SLATE ---
+let slateCtx = null;
+let slateDrawing = false;
+let brushColor = "rainbow";
+let brushHue = 0;
+let brushSizes = [6, 12, 20];
+let brushSizeIdx = 1;
+let slateReady = false;
+
+function initSlateMode() {
+  setBuddy(`${childName}, apni ungli se rainbow drawing banao! 🎨`, true);
+  const canvas = document.getElementById("slateCanvas");
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width || 320;
+  canvas.height = rect.height || 270;
+  slateCtx = canvas.getContext("2d");
+  slateCtx.lineCap = "round";
+  slateCtx.lineJoin = "round";
+
+  if (!slateReady) {
+    slateReady = true;
+    const getPos = e => {
+      const r = canvas.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
+    };
+    canvas.addEventListener("pointerdown", e => {
+      slateDrawing = true;
+      const p = getPos(e);
+      slateCtx.beginPath();
+      slateCtx.moveTo(p.x, p.y);
+      playSoftTone(659, 0.05, 0.08);
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (!slateDrawing) return;
+      const p = getPos(e);
+      slateCtx.lineWidth = brushSizes[brushSizeIdx];
+      slateCtx.strokeStyle = brushColor === "rainbow" ? `hsl(${(brushHue = (brushHue + 6) % 360)}, 95%, 60%)` : brushColor;
+      slateCtx.lineTo(p.x, p.y);
+      slateCtx.stroke();
+      slateCtx.beginPath();
+      slateCtx.moveTo(p.x, p.y);
+    });
+    window.addEventListener("pointerup", () => { slateDrawing = false; });
+  }
+}
+function setBrush(color, el) {
+  brushColor = color;
+  document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+  el.classList.add("active");
+}
+function cycleBrushSize() {
+  brushSizeIdx = (brushSizeIdx + 1) % brushSizes.length;
+  document.getElementById("brushSizeLbl").textContent = ["S","M","L"][brushSizeIdx];
+}
+function clearSlate() {
+  const canvas = document.getElementById("slateCanvas");
+  if (slateCtx) slateCtx.clearRect(0, 0, canvas.width, canvas.height);
+  playMarimba(3);
+}
+
+// --- TRACE MODE (A-Z & 1-10) ---
 function renderTraceGame() {
   const item = getCurrentList()[currentIdx];
   document.getElementById("visualEmoji").textContent = item.emoji;
@@ -1402,7 +1725,6 @@ function completeTraceStep() {
   if (currentStep < activeCheckpoints.length) {
     dots[currentStep].classList.add("next-target");
     resetHintTimer();
-    if (currentStep === Math.floor(activeCheckpoints.length / 2)) setBuddy(`Bahut acche ${childName}! Bas thoda aur!`, true);
   } else {
     clearTimeout(hintTimer);
     traceBoard.classList.remove("show-hint");
@@ -1410,7 +1732,7 @@ function completeTraceStep() {
   }
 }
 
-// --- 2. SPELLING MODE ---
+// --- SPELLING MODE ---
 function renderSpellGame() {
   const item = getCurrentList()[currentIdx];
   const proper = item.en.charAt(0) + item.en.slice(1).toLowerCase();
@@ -1441,7 +1763,7 @@ function handleSpellTouch(idx) {
   playMarimba(idx);
 
   const ch = item.en[idx];
-  speakSmooth(langMode === "HI+EN" ? (LETTER_HI[ch] || ch) : ch, true);
+  speakSmooth(langMode === "HI+EN" ? (LETTER_HI[ch] || ch) : ch, true, ch.toLowerCase());
 
   currentStep++;
   document.getElementById("stepCounter").textContent = `${currentStep} / ${item.en.length}`;
@@ -1457,18 +1779,18 @@ function handleSpellTouch(idx) {
   }
 }
 
-// --- 3. DISCOVERY TAP MODE ---
+// --- DISCOVERY TAP MODE (Swar, Vyanjan, Colors, Animals) ---
 function renderDiscoverGame() {
   const item = getCurrentList()[currentIdx];
   document.getElementById("visualEmoji").textContent = item.emoji;
 
   let steps = [];
-  if (gameMode === "hindi") {
+  if (gameMode === "hindi" || gameMode === "vyanjan") {
     document.getElementById("visualLabel").textContent = `${item.ch} से ${item.word}`;
     document.getElementById("visualSub").textContent = item.en;
     steps = [
-      { tag:"1. अक्षर", html:`<div class="big-glyph">${item.ch}</div><div class="big-caption">अक्षर सुनो</div>`, say: item.ch },
-      { tag:"2. चित्र", html:`<div style="font-size:56px">${item.emoji}</div><div class="big-caption">${item.word}</div>`, say: item.word }
+      { tag:"1. अक्षर", html:`<div class="big-glyph">${item.ch}</div><div class="big-caption">अक्षर सुनो</div>`, say: item.ch, key: item.ch },
+      { tag:"2. चित्र", html:`<div style="font-size:56px">${item.emoji}</div><div class="big-caption">${item.word}</div>`, say: item.word, key: item.word }
     ];
   } else if (gameMode === "colors") {
     document.getElementById("visualLabel").textContent = `${item.ch} (${item.hi})`;
@@ -1478,15 +1800,15 @@ function renderDiscoverGame() {
     if (item.shape === "triangle") shapeVisual = `<div style="width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-bottom:64px solid ${item.hex};filter:drop-shadow(0 4px 6px rgba(0,0,0,0.18))"></div>`;
     if (item.shape === "star") shapeVisual = `<div style="font-size:60px;line-height:1">⭐</div>`;
     steps = [
-      { tag:"1. पहचानो", html:`${shapeVisual}<div class="big-caption">${item.ch}</div>`, say: langMode === "HI+EN" ? item.hiPh : item.ch },
-      { tag:"2. उदाहरण", html:`<div style="font-size:54px">${item.emoji}</div><div class="big-caption">${item.ex}</div>`, say: langMode === "HI+EN" ? item.ex : item.ch }
+      { tag:"1. पहचानो", html:`${shapeVisual}<div class="big-caption">${item.ch}</div>`, say: langMode === "HI+EN" ? item.hiPh : item.ch, key: item.ch.toLowerCase() },
+      { tag:"2. उदाहरण", html:`<div style="font-size:54px">${item.emoji}</div><div class="big-caption">${item.ex}</div>`, say: langMode === "HI+EN" ? item.ex : item.ch, key: item.ch.toLowerCase() }
     ];
   } else {
     document.getElementById("visualLabel").textContent = `${item.ch} (${item.hi})`;
     document.getElementById("visualSub").textContent = item.factHi;
     steps = [
-      { tag:"1. कौन है?", html:`<div style="font-size:60px">${item.emoji}</div><div class="big-caption">${item.ch}</div>`, say: langMode === "HI+EN" ? item.hiPh : item.ch },
-      { tag:"2. मज़ेदार बात", html:`<div style="font-size:44px">🗣️</div><div class="big-caption">${item.hi}</div>`, say: langMode === "HI+EN" ? item.factHi : item.factEn }
+      { tag:"1. कौन है?", html:`<div style="font-size:60px">${item.emoji}</div><div class="big-caption">${item.ch}</div>`, say: langMode === "HI+EN" ? item.hiPh : item.ch, key: item.ch.toLowerCase() },
+      { tag:"2. मज़ेदार बात", html:`<div style="font-size:44px">🗣️</div><div class="big-caption">${item.hi}</div>`, say: langMode === "HI+EN" ? item.factHi : item.factEn, key: item.ch.toLowerCase() }
     ];
   }
 
@@ -1507,7 +1829,7 @@ function renderDiscoverGame() {
       currentStep++;
       document.getElementById("stepCounter").textContent = `${currentStep} / ${steps.length}`;
       if (currentStep < steps.length) {
-        speakSmooth(st.say, true);
+        speakSmooth(st.say, true, st.key);
         stage.children[currentStep].classList.add("next-target");
         resetHintTimer();
         setBuddy(`Bahut acche ${childName}! Ab dusre card par touch karo!`, true);
@@ -1521,7 +1843,7 @@ function renderDiscoverGame() {
   });
 }
 
-// --- 4. QUIZ MODE ---
+// --- QUIZ MODE ---
 function renderQuizRound() {
   quizLocked = false;
   document.getElementById("celebrateBar").style.display = "none";
@@ -1589,7 +1911,7 @@ function finishCurrentItem() {
 
   const label = (gameMode === "abc") ? `${item.ch} for ${item.word}`
               : (gameMode === "nums") ? `${item.ch} — ${item.word}`
-              : (gameMode === "hindi") ? `${item.ch} से ${item.word}`
+              : (gameMode === "hindi" || gameMode === "vyanjan") ? `${item.ch} से ${item.word}`
               : (gameMode === "colors" || gameMode === "animals") ? `${item.ch} (${item.hi})`
               : `${item.en.charAt(0) + item.en.slice(1).toLowerCase()} (${item.hi})`;
 
@@ -1598,7 +1920,7 @@ function finishCurrentItem() {
   cBar.style.display = "block";
   setBuddy(`Waah ${childName}! Bahut badhiya kiya! ⭐`, true);
 
-  playFanfare(); launchConfetti(60);
+  playFanfare(); launchConfetti(55);
   setTimeout(() => speakCurrentItem(true), 220);
   renderSelectorBar();
 }
@@ -1653,15 +1975,20 @@ function closeStickers() { document.getElementById("stickerModal").style.display
 
 function openSettings() {
   populateVoiceSelect();
+  document.getElementById("audioModeSelect").value = audioMode;
+  document.getElementById("timerSelect").value = String(timerMinutes);
   document.getElementById("optHiEn").classList.toggle("selected", langMode === "HI+EN");
   document.getElementById("optEn").classList.toggle("selected", langMode === "EN");
   document.getElementById("rateRange").value = speechRate;
   document.getElementById("rateVal").textContent = speechRate.toFixed(2) + "x";
-  document.getElementById("customAudioChk").checked = useCustomAudio;
   document.getElementById("settingsModal").style.display = "flex";
 }
 function closeSettings() { document.getElementById("settingsModal").style.display = "none"; }
 
+function onAudioModeChange(val) {
+  audioMode = val; saveState();
+  showToast(val === "MP3_ONLY" ? "🔇 Robotic Voice OFF (Sirf Real MP3 + Music)" : "Audio Mode Updated!");
+}
 function setLang(m) {
   langMode = m; saveState();
   document.getElementById("optHiEn").classList.toggle("selected", langMode === "HI+EN");
@@ -1670,7 +1997,6 @@ function setLang(m) {
 }
 function onVoiceSelectChange() { selectedVoiceURI = document.getElementById("voiceSelect").value; saveState(); testSelectedVoice(); }
 function onRateChange(val) { speechRate = parseFloat(val); document.getElementById("rateVal").textContent = speechRate.toFixed(2) + "x"; saveState(); }
-function toggleCustomAudio(checked) { useCustomAudio = checked; saveState(); showToast(checked ? "Custom MP3 Audio ON (audio/ folder)" : "System Voice ON"); }
 function testSelectedVoice() {
   speakSmooth(langMode === "HI+EN" ? `नमस्ते ${childName}! क्या अब मेरी आवाज़ साफ और प्यारी लग रही है?` : `Hello ${childName}! How does my voice sound now?`, true);
 }
@@ -1691,14 +2017,7 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove("show"), 2400);
 }
 
-function shareGame() {
-  const url = window.location.href;
-  const text = `🦉 ${childName} ke saath khelein Toddler & 8-in-1 Kids Super App!\n${url}`;
-  if (navigator.share) { navigator.share({ title: "Kids Touch & Learn Super App", text, url }).catch(() => {}); }
-  else if (navigator.clipboard) { navigator.clipboard.writeText(text).then(() => showToast("Link copy ho gaya! WhatsApp par paste karein")); }
-}
-
-function launchConfetti(count = 60) {
+function launchConfetti(count = 55) {
   const canvas = document.getElementById("confettiCanvas");
   const ctx = canvas.getContext("2d");
   canvas.width = window.innerWidth; canvas.height = window.innerHeight;
