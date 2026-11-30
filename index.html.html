@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alphabet Touch &amp; Learn — रियल ह्यूमन वॉइस (A–Z)</title>
+  <!-- Tailwind CSS for responsive mobile-first layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-friendly rounded fonts for English & Hindi (Devanagari) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-kids: 'Fredoka', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-kids);
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 52%, #ffedd5 100%);
+      color: #1e293b;
+    }
+
+    /* Soft decorative sky clouds */
+    .cloud-bg {
+      position: fixed;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(1px);
+    }
+
+    /* Main interactive canvas board */
+    .canvas-board {
+      background-color: #ffffff;
+      background-image: radial-gradient(#fde68a 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      box-shadow:
+        0 14px 30px -8px rgba(180, 83, 9, 0.18),
+        0 0 0 5px #ffffff,
+        0 0 0 9px #fbbf24;
+      touch-action: none;
+    }
+
+    #letterCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* 3D Tactile Kid-Friendly Bubble Buttons */
+    .bubble-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+    .bubble-btn:active {
+      transform: translateY(4px) scale(0.96);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #15803d, 0 8px 14px rgba(22, 163, 74, 0.28);
+    }
+    .btn-green:active {
+      box-shadow: 0 1px 0 #15803d, 0 3px 6px rgba(22, 163, 74, 0.2);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0369a1, 0 8px 14px rgba(2, 132, 199, 0.26);
+    }
+    .btn-blue:active {
+      box-shadow: 0 1px 0 #0369a1, 0 3px 6px rgba(2, 132, 199, 0.2);
+    }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: #451a03;
+      box-shadow: 0 5px 0 #b45309, 0 8px 14px rgba(245, 158, 11, 0.26);
+    }
+    .btn-amber:active {
+      box-shadow: 0 1px 0 #b45309, 0 3px 6px rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #581c87, 0 8px 14px rgba(126, 34, 206, 0.26);
+    }
+    .btn-purple:active {
+      box-shadow: 0 1px 0 #581c87, 0 3px 6px rgba(126, 34, 206, 0.2);
+    }
+
+    .btn-pink {
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #9f1239, 0 8px 14px rgba(225, 29, 72, 0.26);
+    }
+    .btn-pink:active {
+      box-shadow: 0 1px 0 #9f1239, 0 3px 6px rgba(225, 29, 72, 0.2);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(180deg, #25d366 0%, #128c7e 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #075e54, 0 8px 14px rgba(18, 140, 126, 0.28);
+    }
+    .btn-whatsapp:active {
+      box-shadow: 0 1px 0 #075e54, 0 3px 6px rgba(18, 140, 126, 0.2);
+    }
+
+    /* Hide scrollbar cleanly on A-Z strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Playful animations */
+    @keyframes popIn {
+      0% { transform: scale(0.6) rotate(-3deg); opacity: 0; }
+      70% { transform: scale(1.05) rotate(1deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatBounce 1.8s ease-in-out infinite;
+    }
+
+    @keyframes bounceBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .animate-bounce-btn {
+      animation: bounceBtn 1.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between relative">
+
+  <!-- Decorative Background Clouds -->
+  <div class="cloud-bg w-36 h-12 top-6 -left-8"></div>
+  <div class="cloud-bg w-44 h-14 top-20 -right-10"></div>
+
+  <!-- ========================================================================
+       1. WELCOME OVERLAY (Unlocks Web Audio & HTML5 Audio on first tap)
+       ======================================================================== -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-50 bg-gradient-to-b from-amber-100 via-orange-50 to-sky-100 flex items-center justify-center p-4">
+    <div class="bg-white/95 w-full max-w-md rounded-[2.2rem] border-4 border-amber-400 shadow-2xl p-6 sm:p-8 text-center animate-pop">
+      <!-- Cheerful A B C Blocks -->
+      <div class="flex items-center justify-center gap-2.5 mb-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-400 to-pink-600 text-white text-3xl font-extrabold flex items-center justify-center shadow-lg -rotate-6 border-2 border-white">A</div>
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white text-4xl font-extrabold flex items-center justify-center shadow-lg border-2 border-white animate-float">B</div>
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white text-3xl font-extrabold flex items-center justify-center shadow-lg rotate-6 border-2 border-white">C</div>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-amber-950 leading-tight">
+        Alphabet Touch &amp; Learn
+      </h1>
+      <p class="text-sm sm:text-base font-bold text-sky-800 mt-1.5">
+        डॉट्स को जोड़ो और रियल ह्यूमन वॉइस में सीखो! 🎙️
+      </p>
+
+      <!-- Real Human Voice Highlight Pill -->
+      <div class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Real Human Voice Active (A for Apple!)</span>
+      </div>
+
+      <!-- Child Name Personalization (Defaults to राशिवि) -->
+      <div class="mt-4 text-left bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+        <label for="welcomeNameInput" class="block text-xs font-bold text-amber-900 mb-1">
+          👶 बच्चे का नाम (Child's Name):
+        </label>
+        <input
+          id="welcomeNameInput"
+          type="text"
+          maxlength="24"
+          value="राशिवि"
+          placeholder="जैसे: राशिवि"
+          class="w-full px-3.5 py-2 rounded-xl border-2 border-amber-300 bg-white text-slate-800 font-bold text-sm focus:outline-none focus:border-sky-500"
+        />
+      </div>
+
+      <!-- Big Bouncy Start Button -->
+      <button id="startGameBtn" type="button" class="bubble-btn btn-green w-full py-4 text-lg sm:text-xl mt-5 animate-bounce-btn">
+        <span>खेल शुरू करें / Start Game</span>
+        <span class="text-2xl">🔊</span>
+      </button>
+
+      <p class="text-[11px] sm:text-xs font-semibold text-slate-500 mt-3">
+        अक्षर पूरा होने पर "A for Apple!" की प्यारी आवाज़ आएगी
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. TOP BAR (Stars, Language Toggle, Listen, Share, Save)
+       ======================================================================== -->
+  <header class="relative z-10 w-full max-w-3xl mx-auto px-2.5 sm:px-3 pt-2 pb-1 flex items-center justify-between gap-1.5 shrink-0">
+    <!-- Left: Star Counter + Child Name Badge -->
+    <div class="flex items-center gap-1.5 min-w-0">
+      <div class="bg-white border-2 border-amber-300 rounded-full px-2.5 py-1 flex items-center gap-1 shadow-sm shrink-0" title="Golden Stars">
+        <span class="text-base leading-none">⭐</span>
+        <span id="starCount" class="text-sm sm:text-base font-extrabold text-amber-700 leading-none">0</span>
+      </div>
+      <button id="headerNameBtn" type="button" class="hidden sm:inline-flex items-center gap-1 bg-white/90 border border-amber-200 rounded-full px-2.5 py-1 text-xs font-bold text-amber-950 truncate max-w-[125px] cursor-pointer" title="बच्चे का नाम बदलें">
+        <span id="headerChildName">👶 राशिवि</span>
+      </button>
+    </div>
+
+    <!-- Right Controls: Language Toggle, Listen, Share, Save -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <!-- Language Mode Toggle -->
+      <button id="langToggleBtn" type="button" class="bubble-btn bg-white border-2 border-sky-300 text-sky-900 px-2.5 py-1.5 text-[11px] sm:text-xs shadow-sm" title="Switch Language Mode">
+        <span id="langLabel">🇮🇳 HI+EN</span>
+      </button>
+
+      <!-- Listen / Replay Human Voice Button -->
+      <button id="topSpeakBtn" type="button" class="bubble-btn btn-purple px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm" title="Listen / Suno">
+        <span>🔊</span>
+        <span>सुनें</span>
+      </button>
+
+      <!-- Share Button -->
+      <button id="topShareBtn" type="button" class="bubble-btn btn-pink px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm" title="Share Game">
+        <span>📤</span>
+        <span class="hidden sm:inline">Share</span>
+      </button>
+
+      <!-- 1-Click Download HTML Button -->
+      <button id="topSaveBtn" type="button" class="bubble-btn btn-blue px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm" title="Download Offline HTML Game">
+        <span>⬇️</span>
+        <span class="hidden sm:inline">Save</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       3. MAIN INTERACTIVE TRACING STAGE
+       ======================================================================== -->
+  <main class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-3 py-1 flex flex-col items-center justify-center min-h-0">
+    <!-- Subtle Real Human Voice Status Indicator + Interactive Prompt Pill -->
+    <div class="flex flex-wrap items-center justify-center gap-1.5 mb-2">
+      <!-- Subtle Voice Status Badge -->
+      <div id="voiceStatusPill" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-[11px] font-bold flex items-center gap-1.5 shadow-sm">
+        <span id="voiceStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span id="voiceStatusText">Real Human Voice Active</span>
+      </div>
+
+      <!-- Prompt Pill (Tap anytime to hear) -->
+      <button id="promptPill" type="button" class="px-3.5 py-1 rounded-full bg-white/95 border-2 border-amber-300 shadow-sm flex items-center gap-1.5 text-xs sm:text-sm font-bold text-amber-950 hover:bg-amber-50 cursor-pointer">
+        <span id="promptEmoji" class="text-lg leading-none">🍎</span>
+        <span id="promptText">A for Apple — सेब</span>
+        <span class="text-purple-600 text-xs">🔊</span>
+      </button>
+    </div>
+
+    <!-- Responsive Canvas Container -->
+    <div id="canvasWrapper" class="canvas-board relative w-full max-w-[440px] flex-1 max-h-[410px] min-h-[220px] rounded-[2rem] overflow-hidden">
+      <canvas id="letterCanvas"></canvas>
+
+      <!-- Visual Speech Bubble Indicator when human voice speaks -->
+      <div id="speechBubble" class="hidden absolute top-3 left-3 bg-purple-600 text-white border-2 border-white rounded-full px-3 py-1 text-xs sm:text-sm font-extrabold shadow-md pointer-events-none flex items-center gap-1.5">
+        <span>🎙️</span>
+        <span id="speechBubbleText">A for Apple!</span>
+      </div>
+
+      <!-- Dot Progress Badge -->
+      <div class="absolute top-3 right-3 bg-amber-50/95 border border-amber-300 rounded-full px-2.5 py-0.5 text-xs font-extrabold text-amber-800 pointer-events-none">
+        <span id="dotProgressText">0 / 7</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       4. BOTTOM CONTROLS & SCROLLABLE A-Z LETTER PICKER
+       ======================================================================== -->
+  <footer class="relative z-10 w-full max-w-3xl mx-auto px-3 pb-2.5 pt-1 flex flex-col gap-2 shrink-0">
+    <!-- Kid-friendly action buttons outside canvas -->
+    <div class="flex items-center justify-center gap-2 sm:gap-3">
+      <button id="prevBtn" type="button" class="bubble-btn btn-blue px-4 sm:px-5 py-2.5 text-sm sm:text-base" aria-label="Previous Letter">
+        ⬅️ <span class="hidden sm:inline">पिछला</span>
+      </button>
+
+      <button id="retryBtn" type="button" class="bubble-btn btn-amber px-4 sm:px-5 py-2.5 text-sm sm:text-base" aria-label="Reset Letter">
+        🔄 <span>फिर से</span>
+      </button>
+
+      <button id="nextBtn" type="button" class="bubble-btn btn-green px-4 sm:px-5 py-2.5 text-sm sm:text-base" aria-label="Next Letter">
+        <span class="hidden sm:inline">अगला</span> ➡️
+      </button>
+    </div>
+
+    <!-- Scrollable A-Z Picker Strip -->
+    <div id="letterStrip" class="no-scrollbar flex items-center gap-2 overflow-x-auto py-1.5 px-1.5 bg-white/85 rounded-2xl border-2 border-white shadow-inner">
+      <!-- Populated dynamically A to Z -->
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       5. CELEBRATION CARD MODAL
+       ======================================================================== -->
+  <div id="celebrationModal" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div id="celebrationCard" class="bg-gradient-to-b from-white via-amber-50 to-yellow-50 w-full max-w-sm rounded-[2rem] border-4 border-amber-400 shadow-2xl p-5 sm:p-6 text-center relative">
+      <button id="closeCelebrationBtn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-lg flex items-center justify-center cursor-pointer" aria-label="Close">
+        ✕
+      </button>
+
+      <div id="modalCongratsTag" class="text-sm sm:text-base font-extrabold text-emerald-700 bg-emerald-100 inline-block px-4 py-1 rounded-full mb-2">
+        🎉 शाबाश राशिवि! 🎉
+      </div>
+
+      <!-- Big Letter & Emoji -->
+      <div class="flex items-center justify-center gap-4 my-2">
+        <div id="modalLetter" class="text-7xl sm:text-8xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-pink-500 via-orange-500 to-amber-500 leading-none">
+          A
+        </div>
+        <div id="modalEmoji" class="text-6xl sm:text-7xl animate-float leading-none">
+          🍎
+        </div>
+      </div>
+
+      <!-- Bilingual Word Display -->
+      <div class="bg-white rounded-2xl border-2 border-amber-200 py-3 px-4 my-3 shadow-sm">
+        <div id="modalWordEn" class="text-2xl font-extrabold text-indigo-700">A for Apple</div>
+        <div id="modalWordHi" class="text-lg font-extrabold text-amber-700 mt-0.5">A से सेब</div>
+      </div>
+
+      <!-- Big Kid-Friendly Action Buttons -->
+      <div class="flex flex-col gap-2.5 mt-4">
+        <button id="modalSpeakBtn" type="button" class="bubble-btn btn-purple w-full py-3.5 text-base">
+          🔊 फिर सुनें (Listen Again)
+        </button>
+        <button id="modalNextBtn" type="button" class="bubble-btn btn-green w-full py-3.5 text-base sm:text-lg">
+          अगला अक्षर (Next) ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       6. SHARE & DOWNLOAD MODAL
+       ======================================================================== -->
+  <div id="shareModal" class="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-[2rem] border-4 border-sky-300 shadow-2xl p-5 sm:p-6 relative animate-pop">
+      <button id="closeShareBtn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-lg flex items-center justify-center cursor-pointer" aria-label="Close Share">
+        ✕
+      </button>
+
+      <h3 class="text-xl font-extrabold text-sky-900 flex items-center gap-2">
+        <span>📤</span> गेम शेयर करें (Share)
+      </h3>
+      <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">
+        दोस्तों और परिवार को भेजें या Chrome में खेलने के लिए सेव करें!
+      </p>
+
+      <!-- Child Name Input -->
+      <div class="mt-3.5 bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+        <label for="shareNameInput" class="block text-xs font-bold text-amber-900 mb-1">
+          👶 बच्चे का नाम:
+        </label>
+        <input
+          id="shareNameInput"
+          type="text"
+          maxlength="24"
+          value="राशिवि"
+          placeholder="जैसे: राशिवि"
+          class="w-full px-3 py-2 rounded-xl border-2 border-amber-300 bg-white text-slate-800 font-bold text-sm focus:outline-none focus:border-sky-500"
+        />
+      </div>
+
+      <!-- Message Preview -->
+      <div class="mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+        <div class="text-[11px] font-bold text-slate-500 mb-1">शेयर मैसेज:</div>
+        <p id="sharePreviewText" class="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed whitespace-pre-line"></p>
+      </div>
+
+      <!-- Share Action Buttons -->
+      <div class="flex flex-col gap-2.5 mt-4">
+        <button id="whatsappShareBtn" type="button" class="bubble-btn btn-whatsapp w-full py-3 text-sm sm:text-base">
+          💬 WhatsApp पर Share करें
+        </button>
+
+        <button id="copyShareBtn" type="button" class="bubble-btn btn-blue w-full py-3 text-sm sm:text-base">
+          📋 Invite Message Copy करें
+        </button>
+
+        <button id="modalDownloadBtn" type="button" class="bubble-btn btn-purple w-full py-3 text-sm sm:text-base">
+          ⬇️ गेम फ़ाइल (.html) डाउनलोड करें
+        </button>
+
+        <button id="nativeShareBtn" type="button" class="bubble-btn btn-amber w-full py-2.5 text-sm hidden">
+          📱 अन्य ऐप्स से Share करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Never uses alert()) -->
+  <div id="toastBox" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied!
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /**
+       * ======================================================================
+       * 1. COMPLETE A–Z DATASET (Strokes, English, Hindi, Emoji, Colors)
+       * ======================================================================
+       */
+      function makeArc(cx, cy, rx, ry, startDeg, endDeg, steps) {
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          const deg = startDeg + ((endDeg - startDeg) * i) / steps;
+          const rad = (deg * Math.PI) / 180;
+          pts.push([cx + rx * Math.cos(rad), cy + ry * Math.sin(rad)]);
+        }
+        return pts;
+      }
+
+      const ALPHABET_DATA = [
+        { letter: 'A', en: 'Apple', hi: 'सेब', hiRoman: 'Seb', emoji: '🍎', dots: 7, colors: ['#ef4444', '#f97316', '#eab308'], strokes: [[[0.50, 0.16], [0.22, 0.84]], [[0.50, 0.16], [0.78, 0.84]], [[0.32, 0.60], [0.68, 0.60]]] },
+        { letter: 'B', en: 'Ball', hi: 'गेंद', hiRoman: 'Gend', emoji: '⚽', dots: 8, colors: ['#3b82f6', '#8b5cf6', '#ec4899'], strokes: [[[0.28, 0.16], [0.28, 0.84]], [[0.28, 0.16], ...makeArc(0.50, 0.33, 0.22, 0.17, -90, 90, 10), [0.28, 0.50]], [[0.28, 0.50], ...makeArc(0.52, 0.67, 0.24, 0.17, -90, 90, 10), [0.28, 0.84]]] },
+        { letter: 'C', en: 'Cat', hi: 'बिल्ली', hiRoman: 'Billi', emoji: '🐱', dots: 6, colors: ['#f97316', '#f59e0b'], strokes: [makeArc(0.54, 0.50, 0.27, 0.34, -45, -315, 16)] },
+        { letter: 'D', en: 'Dog', hi: 'कुत्ता', hiRoman: 'Kutta', emoji: '🐶', dots: 6, colors: ['#10b981', '#06b6d4'], strokes: [[[0.28, 0.16], [0.28, 0.84]], [[0.28, 0.16], ...makeArc(0.46, 0.50, 0.30, 0.34, -90, 90, 14), [0.28, 0.84]]] },
+        { letter: 'E', en: 'Elephant', hi: 'हाथी', hiRoman: 'Haathi', emoji: '🐘', dots: 8, colors: ['#6366f1', '#ec4899', '#f59e0b', '#10b981'], strokes: [[[0.30, 0.16], [0.30, 0.84]], [[0.30, 0.16], [0.74, 0.16]], [[0.30, 0.50], [0.66, 0.50]], [[0.30, 0.84], [0.74, 0.84]]] },
+        { letter: 'F', en: 'Fish', hi: 'मछली', hiRoman: 'Machhli', emoji: '🐟', dots: 7, colors: ['#0ea5e9', '#3b82f6', '#06b6d4'], strokes: [[[0.30, 0.16], [0.30, 0.84]], [[0.30, 0.16], [0.74, 0.16]], [[0.30, 0.50], [0.66, 0.50]]] },
+        { letter: 'G', en: 'Grapes', hi: 'अंगूर', hiRoman: 'Angoor', emoji: '🍇', dots: 7, colors: ['#8b5cf6', '#a855f7'], strokes: [makeArc(0.52, 0.50, 0.28, 0.34, -40, -355, 16), [[0.52, 0.52], [0.80, 0.52]]] },
+        { letter: 'H', en: 'Horse', hi: 'घोड़ा', hiRoman: 'Ghoda', emoji: '🐴', dots: 7, colors: ['#ef4444', '#f59e0b', '#10b981'], strokes: [[[0.26, 0.16], [0.26, 0.84]], [[0.74, 0.16], [0.74, 0.84]], [[0.26, 0.50], [0.74, 0.50]]] },
+        { letter: 'I', en: 'Ice Cream', hi: 'आइसक्रीम', hiRoman: 'Ice Cream', emoji: '🍦', dots: 6, colors: ['#ec4899', '#8b5cf6', '#06b6d4'], strokes: [[[0.32, 0.16], [0.68, 0.16]], [[0.50, 0.16], [0.50, 0.84]], [[0.32, 0.84], [0.68, 0.84]]] },
+        { letter: 'J', en: 'Jug', hi: 'जग', hiRoman: 'Jag', emoji: '🏺', dots: 6, colors: ['#f59e0b', '#ef4444'], strokes: [[[0.32, 0.16], [0.72, 0.16]], [[0.58, 0.16], [0.58, 0.64], ...makeArc(0.42, 0.64, 0.16, 0.20, 0, 175, 10)]] },
+        { letter: 'K', en: 'Kite', hi: 'पतंग', hiRoman: 'Patang', emoji: '🪁', dots: 7, colors: ['#14b8a6', '#f97316', '#ec4899'], strokes: [[[0.28, 0.16], [0.28, 0.84]], [[0.74, 0.16], [0.28, 0.52]], [[0.36, 0.46], [0.75, 0.84]]] },
+        { letter: 'L', en: 'Lion', hi: 'शेर', hiRoman: 'Sher', emoji: '🦁', dots: 5, colors: ['#f59e0b', '#ea580c'], strokes: [[[0.30, 0.16], [0.30, 0.84]], [[0.30, 0.84], [0.74, 0.84]]] },
+        { letter: 'M', en: 'Mango', hi: 'आम', hiRoman: 'Aam', emoji: '🥭', dots: 8, colors: ['#f59e0b', '#10b981', '#3b82f6'], strokes: [[[0.22, 0.84], [0.22, 0.16]], [[0.22, 0.16], [0.50, 0.56], [0.78, 0.16]], [[0.78, 0.16], [0.78, 0.84]]] },
+        { letter: 'N', en: 'Nest', hi: 'घोंसला', hiRoman: 'Ghonsla', emoji: '🪺', dots: 7, colors: ['#16a34a', '#0ea5e9', '#8b5cf6'], strokes: [[[0.26, 0.84], [0.26, 0.16]], [[0.26, 0.16], [0.74, 0.84]], [[0.74, 0.84], [0.74, 0.16]]] },
+        { letter: 'O', en: 'Owl', hi: 'उल्लू', hiRoman: 'Ullu', emoji: '🦉', dots: 6, colors: ['#f97316', '#eab308'], strokes: [makeArc(0.50, 0.50, 0.28, 0.34, -90, 270, 18)] },
+        { letter: 'P', en: 'Parrot', hi: 'तोता', hiRoman: 'Tota', emoji: '🦜', dots: 6, colors: ['#22c55e', '#ef4444'], strokes: [[[0.30, 0.16], [0.30, 0.84]], [[0.30, 0.16], ...makeArc(0.50, 0.35, 0.24, 0.19, -90, 90, 12), [0.30, 0.54]]] },
+        { letter: 'Q', en: 'Queen', hi: 'रानी', hiRoman: 'Rani', emoji: '👑', dots: 7, colors: ['#a855f7', '#ec4899'], strokes: [makeArc(0.50, 0.48, 0.28, 0.32, -90, 270, 18), [[0.58, 0.64], [0.79, 0.86]]] },
+        { letter: 'R', en: 'Rose', hi: 'गुलाब', hiRoman: 'Gulaab', emoji: '🌹', dots: 7, colors: ['#e11d48', '#f43f5e', '#fb923c'], strokes: [[[0.28, 0.16], [0.28, 0.84]], [[0.28, 0.16], ...makeArc(0.48, 0.35, 0.23, 0.19, -90, 90, 12), [0.28, 0.54]], [[0.46, 0.54], [0.74, 0.84]]] },
+        { letter: 'S', en: 'Sun', hi: 'सूरज', hiRoman: 'Suraj', emoji: '☀️', dots: 7, colors: ['#f59e0b', '#ef4444'], strokes: [[...makeArc(0.50, 0.33, 0.21, 0.17, -30, -270, 10), ...makeArc(0.50, 0.67, 0.22, 0.17, -90, 150, 10)]] },
+        { letter: 'T', en: 'Tiger', hi: 'बाघ', hiRoman: 'Baagh', emoji: '🐯', dots: 5, colors: ['#f97316', '#eab308'], strokes: [[[0.22, 0.16], [0.78, 0.16]], [[0.50, 0.16], [0.50, 0.84]]] },
+        { letter: 'U', en: 'Umbrella', hi: 'छाता', hiRoman: 'Chhaata', emoji: '☂️', dots: 6, colors: ['#3b82f6', '#06b6d4'], strokes: [[[0.26, 0.16], [0.26, 0.58], ...makeArc(0.50, 0.58, 0.24, 0.26, 180, 0, 12), [0.74, 0.16]]] },
+        { letter: 'V', en: 'Van', hi: 'गाड़ी', hiRoman: 'Gaadi', emoji: '🚐', dots: 5, colors: ['#0ea5e9', '#6366f1'], strokes: [[[0.24, 0.16], [0.50, 0.84], [0.76, 0.16]]] },
+        { letter: 'W', en: 'Watch', hi: 'घड़ी', hiRoman: 'Ghadi', emoji: '⌚', dots: 7, colors: ['#10b981', '#0ea5e9'], strokes: [[[0.18, 0.16], [0.34, 0.84], [0.50, 0.42], [0.66, 0.84], [0.82, 0.16]]] },
+        { letter: 'X', en: 'Xylophone', hi: 'ज़ाइलोफ़ोन', hiRoman: 'Xylophone', emoji: '🎹', dots: 6, colors: ['#ec4899', '#8b5cf6'], strokes: [[[0.24, 0.16], [0.76, 0.84]], [[0.76, 0.16], [0.24, 0.84]]] },
+        { letter: 'Y', en: 'Yak', hi: 'याक', hiRoman: 'Yak', emoji: '🦬', dots: 6, colors: ['#f59e0b', '#10b981', '#3b82f6'], strokes: [[[0.24, 0.16], [0.50, 0.50]], [[0.76, 0.16], [0.50, 0.50]], [[0.50, 0.50], [0.50, 0.84]]] },
+        { letter: 'Z', en: 'Zebra', hi: 'ज़ेबरा', hiRoman: 'Zebra', emoji: '🦓', dots: 6, colors: ['#6366f1', '#ec4899'], strokes: [[[0.24, 0.18], [0.76, 0.18], [0.24, 0.82], [0.76, 0.82]]] }
+      ];
+
+      /**
+       * ======================================================================
+       * 2. STATE & DOM REFERENCES
+       * ======================================================================
+       */
+      const state = {
+        currentIndex: 0,
+        completedLetters: new Set(),
+        langMode: 'hi-en', // 'hi-en' ("A for Apple, सेब") or 'en' ("A for Apple")
+        childName: 'राशिवि',
+        isPointerDown: false,
+        pointerPos: null,
+        isLetterComplete: false,
+        scaledStrokes: [],
+        checkpoints: [],
+        activeDotIdx: 0,
+        particles: [],
+        confetti: [],
+        pulseTime: 0,
+        canvasW: 360,
+        canvasH: 360
+      };
+
+      // Safely read saved child name
+      try {
+        const saved = window.localStorage.getItem('alphabet_touch_child_name');
+        if (saved && saved.trim()) {
+          state.childName = saved.trim();
+        }
+      } catch (e) {}
+
+      // DOM elements
+      const welcomeOverlay = document.getElementById('welcomeOverlay');
+      const welcomeNameInput = document.getElementById('welcomeNameInput');
+      const startGameBtn = document.getElementById('startGameBtn');
+
+      const starCountEl = document.getElementById('starCount');
+      const headerChildName = document.getElementById('headerChildName');
+      const headerNameBtn = document.getElementById('headerNameBtn');
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      const langLabel = document.getElementById('langLabel');
+      const topSpeakBtn = document.getElementById('topSpeakBtn');
+      const topShareBtn = document.getElementById('topShareBtn');
+      const topSaveBtn = document.getElementById('topSaveBtn');
+
+      const voiceStatusPill = document.getElementById('voiceStatusPill');
+      const voiceStatusDot = document.getElementById('voiceStatusDot');
+      const voiceStatusText = document.getElementById('voiceStatusText');
+      const promptPill = document.getElementById('promptPill');
+      const promptEmoji = document.getElementById('promptEmoji');
+      const promptText = document.getElementById('promptText');
+      const speechBubble = document.getElementById('speechBubble');
+      const speechBubbleText = document.getElementById('speechBubbleText');
+      const dotProgressText = document.getElementById('dotProgressText');
+
+      const canvasWrapper = document.getElementById('canvasWrapper');
+      const canvas = document.getElementById('letterCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const prevBtn = document.getElementById('prevBtn');
+      const retryBtn = document.getElementById('retryBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const letterStrip = document.getElementById('letterStrip');
+
+      const celebrationModal = document.getElementById('celebrationModal');
+      const celebrationCard = document.getElementById('celebrationCard');
+      const closeCelebrationBtn = document.getElementById('closeCelebrationBtn');
+      const modalCongratsTag = document.getElementById('modalCongratsTag');
+      const modalLetter = document.getElementById('modalLetter');
+      const modalEmoji = document.getElementById('modalEmoji');
+      const modalWordEn = document.getElementById('modalWordEn');
+      const modalWordHi = document.getElementById('modalWordHi');
+      const modalSpeakBtn = document.getElementById('modalSpeakBtn');
+      const modalNextBtn = document.getElementById('modalNextBtn');
+
+      const shareModal = document.getElementById('shareModal');
+      const closeShareBtn = document.getElementById('closeShareBtn');
+      const shareNameInput = document.getElementById('shareNameInput');
+      const sharePreviewText = document.getElementById('sharePreviewText');
+      const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+      const copyShareBtn = document.getElementById('copyShareBtn');
+      const modalDownloadBtn = document.getElementById('modalDownloadBtn');
+      const nativeShareBtn = document.getElementById('nativeShareBtn');
+      const toastBox = document.getElementById('toastBox');
+
+      /**
+       * ======================================================================
+       * 3. TOAST NOTIFICATION (Replaces alert())
+       * ======================================================================
+       */
+      let toastTimer = null;
+      function showToast(msg) {
+        try {
+          toastBox.textContent = msg;
+          toastBox.classList.remove('opacity-0');
+          toastBox.classList.add('opacity-100');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastBox.classList.remove('opacity-100');
+            toastBox.classList.add('opacity-0');
+          }, 2200);
+        } catch (e) {}
+      }
+
+      /**
+       * ======================================================================
+       * 4. WEB AUDIO SOUND EFFECTS (Soft Xylophone Dot Pop & Victory Chime)
+       * ======================================================================
+       */
+      let audioCtx = null;
+
+      function getAudioContext() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!audioCtx) {
+            audioCtx = new AudioCtx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      /**
+       * Soft, pleasant xylophone-like musical pop for each traced dot
+       */
+      function playDotPop(stepIndex) {
+        try {
+          const ctxAudio = getAudioContext();
+          if (!ctxAudio) return;
+          const now = ctxAudio.currentTime;
+          const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5];
+          const freq = notes[stepIndex % notes.length];
+
+          const osc = ctxAudio.createOscillator();
+          const gain = ctxAudio.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.06, now + 0.08);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.2, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+          osc.connect(gain);
+          gain.connect(ctxAudio.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } catch (e) {}
+      }
+
+      /**
+       * Gentle celebration chime when the final dot is completed
+       */
+      function playVictoryChime() {
+        try {
+          const ctxAudio = getAudioContext();
+          if (!ctxAudio) return;
+          const now = ctxAudio.currentTime;
+          const chord = [523.25, 659.25, 783.99, 1046.5];
+
+          chord.forEach(function (freq, idx) {
+            const start = now + idx * 0.07;
+            const osc = ctxAudio.createOscillator();
+            const gain = ctxAudio.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, start);
+
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.14, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.34);
+
+            osc.connect(gain);
+            gain.connect(ctxAudio.destination);
+            osc.start(start);
+            osc.stop(start + 0.36);
+          });
+        } catch (e) {}
+      }
+
+      /**
+       * ======================================================================
+       * 5. REAL HUMAN VOICE ENGINE (Gemini API TTS + PCM-to-WAV + Cache + Fallback)
+       * ======================================================================
+       */
+      const GEMINI_TTS_MODEL = 'gemini-2.5-flash-preview-tts';
+      const GEMINI_VOICE_NAME = 'Leda'; // Warm, cheerful, youthful female teacher voice
+      const apiKey = ''; // Automatically injected by runtime when left empty
+
+      // Persistent HTML5 Audio element (unlocked on first tap for mobile browsers)
+      const ttsAudioPlayer = new Audio();
+      ttsAudioPlayer.preload = 'auto';
+
+      // In-memory audio cache: key ("A|hi-en") -> WAV ObjectURL
+      const audioCache = new Map();
+      // Track active fetch promises to prevent duplicate requests
+      const pendingFetches = new Map();
+      let ttsApiAvailable = true;
+      let bubbleTimer = null;
+
+      /**
+       * Updates the subtle voice status indicator pill in the UI
+       */
+      function setVoiceStatus(mode) {
+        try {
+          if (mode === 'loading') {
+            voiceStatusPill.className = 'px-2.5 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-[11px] font-bold flex items-center gap-1.5 shadow-sm';
+            voiceStatusDot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+            voiceStatusText.textContent = 'Preparing Human Voice...';
+          } else if (mode === 'human') {
+            voiceStatusPill.className = 'px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-[11px] font-bold flex items-center gap-1.5 shadow-sm';
+            voiceStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+            voiceStatusText.textContent = 'Real Human Voice Active';
+          } else if (mode === 'speaking') {
+            voiceStatusPill.className = 'px-2.5 py-1 rounded-full bg-purple-50 border border-purple-300 text-purple-800 text-[11px] font-bold flex items-center gap-1.5 shadow-sm';
+            voiceStatusDot.className = 'w-2 h-2 rounded-full bg-purple-600 animate-ping';
+            voiceStatusText.textContent = 'Speaking Human Voice...';
+          } else {
+            voiceStatusPill.className = 'px-2.5 py-1 rounded-full bg-sky-50 border border-sky-300 text-sky-800 text-[11px] font-bold flex items-center gap-1.5 shadow-sm';
+            voiceStatusDot.className = 'w-2 h-2 rounded-full bg-sky-500';
+            voiceStatusText.textContent = 'Natural Device Voice';
+          }
+        } catch (e) {}
+      }
+
+      /**
+       * Helper: Base64 string -> Uint8Array
+       */
+      function base64ToUint8Array(base64) {
+        const binaryString = window.atob(base64);
+        const len = binaryString.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+          bytes[i] = binaryString.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      /**
+       * Converts raw signed 16-bit little-endian PCM bytes into a clean,
+       * standards-compliant WAV Blob (zero static/distortion across all browsers).
+       */
+      function pcmBytesToWavBlob(pcmBytes, sampleRate, numChannels) {
+        const channels = numChannels || 1;
+        const bitsPerSample = 16;
+        const byteRate = sampleRate * channels * (bitsPerSample / 8);
+        const blockAlign = channels * (bitsPerSample / 8);
+        const dataSize = pcmBytes.byteLength;
+        const buffer = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buffer);
+
+        function writeStr(offset, str) {
+          for (let i = 0; i < str.length; i++) {
+            view.setUint8(offset + i, str.charCodeAt(i));
+          }
+        }
+
+        // RIFF chunk descriptor
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + dataSize, true);
+        writeStr(8, 'WAVE');
+
+        // fmt sub-chunk
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true); // PCM format chunk size
+        view.setUint16(20, 1, true);  // AudioFormat 1 = PCM
+        view.setUint16(22, channels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, byteRate, true);
+        view.setUint16(32, blockAlign, true);
+        view.setUint16(34, bitsPerSample, true);
+
+        // data sub-chunk
+        writeStr(36, 'data');
+        view.setUint32(40, dataSize, true);
+
+        // Copy raw PCM16 little-endian audio bytes
+        const wavBytes = new Uint8Array(buffer);
+        wavBytes.set(pcmBytes, 44);
+
+        return new Blob([buffer], { type: 'audio/wav' });
+      }
+
+      /**
+       * Creates a tiny silent WAV Blob URL to unlock HTML5 Audio on iOS/Android
+       */
+      function unlockAllAudio() {
+        try {
+          getAudioContext();
+          const silentPcm = new Uint8Array(2400); // ~0.05s silence at 24kHz
+          const silentBlob = pcmBytesToWavBlob(silentPcm, 24000, 1);
+          const silentUrl = URL.createObjectURL(silentBlob);
+          ttsAudioPlayer.src = silentUrl;
+          ttsAudioPlayer.volume = 0.01;
+          const p = ttsAudioPlayer.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              ttsAudioPlayer.pause();
+              ttsAudioPlayer.volume = 1.0;
+              URL.revokeObjectURL(silentUrl);
+            }).catch(function () {
+              ttsAudioPlayer.volume = 1.0;
+              URL.revokeObjectURL(silentUrl);
+            });
+          } else {
+            ttsAudioPlayer.volume = 1.0;
+          }
+        } catch (e) {}
+      }
+
+      function showSpeechBubble(text) {
+        try {
+          speechBubbleText.textContent = text;
+          speechBubble.classList.remove('hidden');
+          if (bubbleTimer) clearTimeout(bubbleTimer);
+          bubbleTimer = setTimeout(function () {
+            speechBubble.classList.add('hidden');
+          }, 2600);
+        } catch (e) {}
+      }
+
+      /**
+       * Builds the natural spoken prompt for Gemini TTS
+       */
+      function buildTtsPrompt(item, mode) {
+        if (mode === 'hi-en') {
+          // Avoid repeating identical words like Ice Cream / Xylophone / Yak / Zebra
+          if (item.en.toLowerCase() === item.hiRoman.toLowerCase()) {
+            return 'Say cheerfully and clearly like a warm preschool teacher teaching a toddler: ' + item.letter + ' for ' + item.en + '!';
+          }
+          return 'Say cheerfully and clearly like a warm Indian preschool teacher teaching a toddler: ' + item.letter + ' for ' + item.en + ', ' + item.hi + '!';
+        }
+        return 'Say cheerfully and clearly like a warm preschool teacher teaching a toddler: ' + item.letter + ' for ' + item.en + '!';
+      }
+
+      /**
+       * Fetches Gemini TTS audio with exponential backoff (1s, 2s, 4s) and caches WAV URL
+       */
+      async function fetchHumanVoiceAudio(letterIdx, mode) {
+        const item = ALPHABET_DATA[letterIdx];
+        const cacheKey = item.letter + '|' + mode;
+
+        if (audioCache.has(cacheKey)) {
+          return audioCache.get(cacheKey);
+        }
+        if (pendingFetches.has(cacheKey)) {
+          return pendingFetches.get(cacheKey);
+        }
+
+        const fetchPromise = (async function () {
+          const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_TTS_MODEL + ':generateContent?key=' + apiKey;
+          const payload = {
+            contents: [{
+              parts: [{ text: buildTtsPrompt(item, mode) }]
+            }],
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: { voiceName: GEMINI_VOICE_NAME }
+                }
+              }
+            },
+            model: GEMINI_TTS_MODEL
+          };
+
+          const delays = [1000, 2000, 4000];
+          for (let attempt = 0; attempt <= delays.length; attempt++) {
+            try {
+              const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+
+              if (!response.ok) {
+                if (attempt < delays.length && (response.status === 429 || response.status >= 500)) {
+                  await new Promise(function (r) { setTimeout(r, delays[attempt]); });
+                  continue;
+                }
+                return null;
+              }
+
+              const result = await response.json();
+              const parts = result && result.candidates && result.candidates[0] &&
+                            result.candidates[0].content && result.candidates[0].content.parts;
+              const audioPart = parts ? parts.find(function (p) { return p.inlineData && p.inlineData.data; }) : null;
+
+              if (!audioPart) return null;
+
+              const base64Data = audioPart.inlineData.data;
+              const mimeType = audioPart.inlineData.mimeType || 'audio/L16;codec=pcm;rate=24000';
+              const rawBytes = base64ToUint8Array(base64Data);
+
+              let blob;
+              if (/audio\/(l16|pcm)/i.test(mimeType)) {
+                const rateMatch = mimeType.match(/rate=(\d+)/i);
+                const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                blob = pcmBytesToWavBlob(rawBytes, sampleRate, 1);
+              } else {
+                blob = new Blob([rawBytes], { type: mimeType });
+              }
+
+              const audioUrl = URL.createObjectURL(blob);
+              audioCache.set(cacheKey, audioUrl);
+              ttsApiAvailable = true;
+              return audioUrl;
+            } catch (err) {
+              if (attempt < delays.length) {
+                await new Promise(function (r) { setTimeout(r, delays[attempt]); });
+              } else {
+                return null;
+              }
+            }
+          }
+          return null;
+        })();
+
+        pendingFetches.set(cacheKey, fetchPromise);
+        const url = await fetchPromise;
+        pendingFetches.delete(cacheKey);
+        return url;
+      }
+
+      /**
+       * Silently pre-fetches the current letter's human voice (and next letter)
+       * so playback is 100% instant the moment the child finishes tracing.
+       */
+      function prefetchLetterAudio(index, mode) {
+        const item = ALPHABET_DATA[index];
+        const key = item.letter + '|' + mode;
+
+        if (audioCache.has(key)) {
+          setVoiceStatus('human');
+          return;
+        }
+
+        if (ttsApiAvailable) {
+          setVoiceStatus('loading');
+        }
+
+        fetchHumanVoiceAudio(index, mode).then(function (url) {
+          if (url) {
+            if (index === state.currentIndex && mode === state.langMode) {
+              setVoiceStatus('human');
+            }
+            // Gently warm cache for the next letter as well
+            const nextIdx = (index + 1) % ALPHABET_DATA.length;
+            fetchHumanVoiceAudio(nextIdx, mode).catch(function () {});
+          } else if (index === state.currentIndex) {
+            ttsApiAvailable = false;
+            setVoiceStatus('fallback');
+          }
+        });
+      }
+
+      /**
+       * Clean Web Speech API Fallback (prefers natural Google/female en-IN or en-US voice)
+       */
+      let cachedSpeechVoices = [];
+      window._fallbackUtterance = null;
+
+      function loadWebSpeechVoices() {
+        try {
+          if ('speechSynthesis' in window) {
+            const v = window.speechSynthesis.getVoices();
+            if (v && v.length) cachedSpeechVoices = v;
+          }
+        } catch (e) {}
+      }
+      try {
+        if ('speechSynthesis' in window) {
+          loadWebSpeechVoices();
+          window.speechSynthesis.onvoiceschanged = loadWebSpeechVoices;
+        }
+      } catch (e) {}
+
+      function pickCleanFallbackVoice(preferHindi) {
+        if (!cachedSpeechVoices.length) loadWebSpeechVoices();
+        const voices = cachedSpeechVoices;
+        if (!voices.length) return null;
+
+        const scoreVoice = function (v) {
+          let score = 0;
+          const name = (v.name || '').toLowerCase();
+          const lang = (v.lang || '').toLowerCase().replace('_', '-');
+
+          if (preferHindi && lang.startsWith('hi')) score += 60;
+          if (lang.startsWith('en-in')) score += 50;
+          else if (lang.startsWith('en-us')) score += 45;
+          else if (lang.startsWith('en')) score += 35;
+
+          if (/google|natural|neural|samantha|heera|neerja|aria|jenny|zira/.test(name)) score += 25;
+          if (/female|woman|girl/.test(name)) score += 10;
+          if (v.localService) score += 8;
+          return score;
+        };
+
+        let best = null;
+        let bestScore = -1;
+        voices.forEach(function (v) {
+          const s = scoreVoice(v);
+          if (s > bestScore) {
+            bestScore = s;
+            best = v;
+          }
+        });
+        return best;
+      }
+
+      function speakWithWebSpeechFallback(item, mode) {
+        try {
+          if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+            return;
+          }
+          const synth = window.speechSynthesis;
+          if (synth.speaking || synth.pending) synth.cancel();
+          if (synth.paused) synth.resume();
+
+          const preferHindi = mode === 'hi-en';
+          const voice = pickCleanFallbackVoice(preferHindi);
+          const hasHindiVoice = voice && (voice.lang || '').toLowerCase().startsWith('hi');
+
+          const spokenText = (preferHindi && hasHindiVoice)
+            ? item.letter + ' for ' + item.en + ', ' + item.hi
+            : item.letter + ' for ' + item.en;
+
+          const utter = new SpeechSynthesisUtterance(spokenText);
+          if (voice) {
+            utter.voice = voice;
+            utter.lang = voice.lang;
+          } else {
+            utter.lang = 'en-IN';
+          }
+          utter.rate = 0.9;
+          utter.pitch = 1.05;
+          utter.volume = 1.0;
+
+          window._fallbackUtterance = utter;
+          utter.onend = function () { window._fallbackUtterance = null; };
+          utter.onerror = function () { window._fallbackUtterance = null; };
+          synth.speak(utter);
+        } catch (e) {}
+      }
+
+      /**
+       * Plays the crystal-clear Real Human Voice for the current letter.
+       * Uses pre-fetched cache for instant playback; falls back gracefully if offline.
+       */
+      async function playHumanVoiceForCurrentLetter() {
+        const idx = state.currentIndex;
+        const mode = state.langMode;
+        const item = ALPHABET_DATA[idx];
+        const cacheKey = item.letter + '|' + mode;
+
+        // Show visual bubble right away
+        const bubbleLabel = mode === 'hi-en'
+          ? item.letter + ' for ' + item.en + ' — ' + item.hi
+          : item.letter + ' for ' + item.en + '!';
+        showSpeechBubble(bubbleLabel);
+
+        // Stop any currently playing voice cleanly
+        try {
+          ttsAudioPlayer.pause();
+          ttsAudioPlayer.currentTime = 0;
+        } catch (e) {}
+
+        // 1. Check pre-fetched cache for ZERO-DELAY playback
+        let audioUrl = audioCache.get(cacheKey);
+        if (!audioUrl) {
+          setVoiceStatus('loading');
+          audioUrl = await fetchHumanVoiceAudio(idx, mode);
+        }
+
+        // 2. Play real human voice WAV if available
+        if (audioUrl) {
+          try {
+            ttsAudioPlayer.src = audioUrl;
+            ttsAudioPlayer.volume = 1.0;
+            ttsAudioPlayer.onplay = function () { setVoiceStatus('speaking'); };
+            ttsAudioPlayer.onended = function () { setVoiceStatus('human'); };
+            ttsAudioPlayer.onerror = function () {
+              setVoiceStatus('fallback');
+              speakWithWebSpeechFallback(item, mode);
+            };
+            await ttsAudioPlayer.play();
+            return;
+          } catch (playErr) {
+            // If browser blocked autoplay or audio element errored, fall back cleanly
+            setVoiceStatus('fallback');
+            speakWithWebSpeechFallback(item, mode);
+            return;
+          }
+        }
+
+        // 3. Offline / API unavailable fallback
+        ttsApiAvailable = false;
+        setVoiceStatus('fallback');
+        speakWithWebSpeechFallback(item, mode);
+      }
+
+      /**
+       * ======================================================================
+       * 6. LETTER GEOMETRY & 5–8 GLOWING TOUCH DOTS GENERATOR
+       * ======================================================================
+       */
+      function dist(a, b) {
+        return Math.hypot(a.x - b.x, a.y - b.y);
+      }
+
+      function buildScaledGeometry() {
+        const item = ALPHABET_DATA[state.currentIndex];
+        const w = state.canvasW;
+        const h = state.canvasH;
+        const size = Math.min(w, h);
+        const ox = (w - size) / 2;
+        const oy = (h - size) / 2;
+
+        const scaledStrokes = [];
+        const strokeLengths = [];
+        let grandTotalLen = 0;
+
+        item.strokes.forEach(function (stroke) {
+          const pxPts = stroke.map(function (pt) {
+            return { x: ox + pt[0] * size, y: oy + pt[1] * size };
+          });
+
+          const dense = [pxPts[0]];
+          for (let i = 0; i < pxPts.length - 1; i++) {
+            const p0 = pxPts[i];
+            const p1 = pxPts[i + 1];
+            const segLen = dist(p0, p1);
+            const steps = Math.max(1, Math.ceil(segLen / 4));
+            for (let s = 1; s <= steps; s++) {
+              const t = s / steps;
+              dense.push({
+                x: p0.x + (p1.x - p0.x) * t,
+                y: p0.y + (p1.y - p0.y) * t
+              });
+            }
+          }
+
+          let len = 0;
+          for (let i = 1; i < dense.length; i++) {
+            len += dist(dense[i - 1], dense[i]);
+          }
+          scaledStrokes.push(dense);
+          strokeLengths.push(len);
+          grandTotalLen += len;
+        });
+
+        // Distribute 5–8 dots proportionally across the strokes of the letter
+        const targetTotalDots = Math.max(5, Math.min(8, item.dots || 6));
+        const strokeCount = scaledStrokes.length;
+        const checkpoints = [];
+
+        const dotsPerStroke = strokeLengths.map(function (len) {
+          return Math.max(2, Math.round((len / Math.max(1, grandTotalLen)) * targetTotalDots));
+        });
+
+        let sumDots = dotsPerStroke.reduce(function (a, b) { return a + b; }, 0);
+        while (sumDots > 8) {
+          let maxIdx = 0;
+          for (let i = 1; i < strokeCount; i++) {
+            if (dotsPerStroke[i] > dotsPerStroke[maxIdx]) maxIdx = i;
+          }
+          if (dotsPerStroke[maxIdx] <= 2) break;
+          dotsPerStroke[maxIdx]--;
+          sumDots--;
+        }
+        while (sumDots < 5) {
+          let maxLenIdx = 0;
+          for (let i = 1; i < strokeCount; i++) {
+            if (strokeLengths[i] > strokeLengths[maxLenIdx]) maxLenIdx = i;
+          }
+          dotsPerStroke[maxLenIdx]++;
+          sumDots++;
+        }
+
+        scaledStrokes.forEach(function (dense, sIdx) {
+          const count = dotsPerStroke[sIdx];
+          const totalLen = strokeLengths[sIdx];
+          for (let d = 0; d < count; d++) {
+            const targetDist = count === 1 ? 0 : (totalLen * d) / (count - 1);
+            let accum = 0;
+            let bestIdx = 0;
+            for (let i = 1; i < dense.length; i++) {
+              accum += dist(dense[i - 1], dense[i]);
+              if (accum >= targetDist) {
+                bestIdx = i;
+                break;
+              }
+            }
+            if (d === count - 1) bestIdx = dense.length - 1;
+            const pt = dense[bestIdx];
+            checkpoints.push({
+              x: pt.x,
+              y: pt.y,
+              strokeIdx: sIdx,
+              denseIdx: bestIdx,
+              touched: false
+            });
+          }
+        });
+
+        const prevIdx = state.activeDotIdx;
+        state.scaledStrokes = scaledStrokes;
+        state.checkpoints = checkpoints;
+
+        if (state.isLetterComplete) {
+          state.checkpoints.forEach(function (cp) { cp.touched = true; });
+          state.activeDotIdx = state.checkpoints.length;
+        } else {
+          const clamped = Math.min(prevIdx, state.checkpoints.length);
+          for (let i = 0; i < clamped; i++) {
+            state.checkpoints[i].touched = true;
+          }
+          state.activeDotIdx = clamped;
+        }
+
+        updateProgressUI();
+      }
+
+      /**
+       * ======================================================================
+       * 7. SPARKLES, LIVE FINGER TRAIL & CONFETTI RENDERING
+       * ======================================================================
+       */
+      const RAINBOW = ['#ef4444', '#f97316', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899'];
+
+      function spawnSparkles(x, y) {
+        for (let i = 0; i < 14; i++) {
+          const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.4;
+          const speed = 1.8 + Math.random() * 3.6;
+          state.particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.7,
+            size: 5 + Math.random() * 5,
+            color: RAINBOW[Math.floor(Math.random() * RAINBOW.length)],
+            alpha: 1,
+            decay: 0.028 + Math.random() * 0.02,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.2
+          });
+        }
+      }
+
+      function spawnConfetti() {
+        for (let i = 0; i < 70; i++) {
+          state.confetti.push({
+            x: Math.random() * state.canvasW,
+            y: -10 - Math.random() * 70,
+            vx: (Math.random() - 0.5) * 3.4,
+            vy: 2.2 + Math.random() * 3.8,
+            w: 7 + Math.random() * 6,
+            h: 5 + Math.random() * 4,
+            color: RAINBOW[Math.floor(Math.random() * RAINBOW.length)],
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.22
+          });
+        }
+      }
+
+      function drawStar(cx, cy, outerR, innerR, color, rot, alpha) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.translate(cx, cy);
+        ctx.rotate(rot);
+        ctx.beginPath();
+        let angle = (Math.PI / 2) * 3;
+        const step = Math.PI / 5;
+        ctx.moveTo(0, -outerR);
+        for (let i = 0; i < 5; i++) {
+          ctx.lineTo(Math.cos(angle) * outerR, Math.sin(angle) * outerR);
+          angle += step;
+          ctx.lineTo(Math.cos(angle) * innerR, Math.sin(angle) * innerR);
+          angle += step;
+        }
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function renderCanvas(timestamp) {
+        state.pulseTime = timestamp * 0.005;
+        const w = state.canvasW;
+        const h = state.canvasH;
+        const size = Math.min(w, h);
+        const strokeW = Math.max(22, size * 0.086);
+        const dotR = Math.max(16, size * 0.052);
+
+        ctx.clearRect(0, 0, w, h);
+        const item = ALPHABET_DATA[state.currentIndex];
+
+        // 1. Dashed letter outline guide
+        state.scaledStrokes.forEach(function (dense) {
+          if (dense.length < 2) return;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(dense[0].x, dense[0].y);
+          for (let i = 1; i < dense.length; i++) {
+            ctx.lineTo(dense[i].x, dense[i].y);
+          }
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = strokeW + 8;
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.stroke();
+
+          ctx.lineWidth = strokeW - 2;
+          ctx.strokeStyle = '#f8fafc';
+          ctx.stroke();
+
+          ctx.setLineDash([8, 10]);
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#94a3b8';
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 2. Bright rainbow stroke connecting completed dots
+        state.scaledStrokes.forEach(function (dense, sIdx) {
+          const touched = state.checkpoints.filter(function (cp) {
+            return cp.strokeIdx === sIdx && cp.touched;
+          });
+          if (!touched.length) return;
+
+          const maxIdx = touched[touched.length - 1].denseIdx;
+          const color = item.colors[sIdx % item.colors.length];
+
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          if (maxIdx === 0) {
+            ctx.beginPath();
+            ctx.arc(dense[0].x, dense[0].y, strokeW / 2, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(dense[0].x, dense[0].y);
+            for (let i = 1; i <= maxIdx; i++) {
+              ctx.lineTo(dense[i].x, dense[i].y);
+            }
+
+            // Soft glow
+            ctx.lineWidth = strokeW + 6;
+            ctx.strokeStyle = color;
+            ctx.globalAlpha = 0.24;
+            ctx.stroke();
+
+            // Vivid stroke
+            ctx.globalAlpha = 1;
+            ctx.lineWidth = strokeW - 2;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+
+            // Glossy shine
+            ctx.lineWidth = Math.max(4, strokeW * 0.2);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+            ctx.stroke();
+          }
+          ctx.restore();
+        });
+
+        // 2.5 Bright glowing live finger/mouse trail while dragging
+        if (state.isPointerDown && state.pointerPos && !state.isLetterComplete && state.activeDotIdx > 0) {
+          const prevCp = state.checkpoints[state.activeDotIdx - 1];
+          const nextCp = state.checkpoints[state.activeDotIdx];
+          if (prevCp && nextCp && prevCp.strokeIdx === nextCp.strokeIdx) {
+            const trailColor = item.colors[prevCp.strokeIdx % item.colors.length];
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(prevCp.x, prevCp.y);
+            ctx.lineTo(state.pointerPos.x, state.pointerPos.y);
+            ctx.lineCap = 'round';
+            ctx.lineWidth = strokeW * 0.6;
+            ctx.strokeStyle = trailColor;
+            ctx.globalAlpha = 0.45;
+            ctx.stroke();
+
+            // Soft fingertip halo
+            ctx.beginPath();
+            ctx.arc(state.pointerPos.x, state.pointerPos.y, strokeW * 0.42, 0, Math.PI * 2);
+            ctx.fillStyle = trailColor;
+            ctx.globalAlpha = 0.35;
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // 3. Large glowing numbered touch dots
+        state.checkpoints.forEach(function (cp, idx) {
+          const isNext = !state.isLetterComplete && idx === state.activeDotIdx;
+
+          if (cp.touched) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cp.x, cp.y, dotR * 0.38, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fill();
+            ctx.restore();
+          } else if (isNext) {
+            const pulse = 0.5 + 0.5 * Math.sin(state.pulseTime * 2.2);
+            const ringR = dotR + 6 + pulse * 10;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cp.x, cp.y, ringR, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(245, 158, 11, ' + (0.28 - pulse * 0.16) + ')';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(cp.x, cp.y, ringR * 0.86, 0, Math.PI * 2);
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(cp.x, cp.y, dotR * (0.95 + pulse * 0.12), 0, Math.PI * 2);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fill();
+            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+
+            ctx.fillStyle = '#78350f';
+            ctx.font = '800 ' + Math.round(dotR * 0.95) + 'px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(idx + 1), cp.x, cp.y + 1);
+
+            const bob = Math.sin(state.pulseTime * 2.5) * 6;
+            ctx.font = Math.round(dotR * 1.55) + 'px sans-serif';
+            ctx.fillText('👆', cp.x + dotR * 0.9, cp.y + dotR * 1.5 + bob);
+            ctx.restore();
+          } else {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cp.x, cp.y, dotR * 0.65, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#94a3b8';
+            ctx.stroke();
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = '700 ' + Math.round(dotR * 0.62) + 'px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(idx + 1), cp.x, cp.y + 1);
+            ctx.restore();
+          }
+        });
+
+        // 4. Sparkle particles
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const p = state.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.rot += p.rotSpeed;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            state.particles.splice(i, 1);
+          } else {
+            drawStar(p.x, p.y, p.size, p.size * 0.48, p.color, p.rot, p.alpha);
+          }
+        }
+
+        // 5. Confetti burst
+        for (let i = state.confetti.length - 1; i >= 0; i--) {
+          const c = state.confetti[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.rot += c.rotSpeed;
+          if (c.y > h + 20) {
+            state.confetti.splice(i, 1);
+          } else {
+            ctx.save();
+            ctx.translate(c.x, c.y);
+            ctx.rotate(c.rot);
+            ctx.fillStyle = c.color;
+            ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(renderCanvas);
+      }
+
+      /**
+       * ======================================================================
+       * 8. POINTER EVENTS (Tap OR Smooth Drag on Touch & Mouse)
+       * ======================================================================
+       */
+      function getPointerPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      function checkTouchAt(pt) {
+        if (state.isLetterComplete) return;
+        const cp = state.checkpoints[state.activeDotIdx];
+        if (!cp) return;
+
+        // Generous toddler-friendly hit radius
+        const hitRadius = Math.max(40, Math.min(state.canvasW, state.canvasH) * 0.13);
+        if (dist(pt, cp) <= hitRadius) {
+          cp.touched = true;
+          spawnSparkles(cp.x, cp.y);
+
+          // ONLY soft musical xylophone pop while tracing (no speech mid-tracing)
+          playDotPop(state.activeDotIdx);
+
+          state.activeDotIdx++;
+          updateProgressUI();
+
+          // Final dot completed -> Celebrate & play Real Human Voice ("A for Apple!")
+          if (state.activeDotIdx >= state.checkpoints.length) {
+            onLetterCompleted();
+          }
+        }
+      }
+
+      canvas.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        getAudioContext();
+        state.isPointerDown = true;
+        const pt = getPointerPos(e);
+        state.pointerPos = pt;
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        checkTouchAt(pt);
+      });
+
+      canvas.addEventListener('pointermove', function (e) {
+        if (!state.isPointerDown) return;
+        e.preventDefault();
+        const pt = getPointerPos(e);
+        state.pointerPos = pt;
+        checkTouchAt(pt);
+      });
+
+      function stopPointer(e) {
+        state.isPointerDown = false;
+        state.pointerPos = null;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      canvas.addEventListener('pointerup', stopPointer);
+      canvas.addEventListener('pointercancel', stopPointer);
+
+      /**
+       * ======================================================================
+       * 9. COMPLETION, CELEBRATION & UI UPDATES
+       * ======================================================================
+       */
+      function onLetterCompleted() {
+        state.isLetterComplete = true;
+        const item = ALPHABET_DATA[state.currentIndex];
+
+        if (!state.completedLetters.has(item.letter)) {
+          state.completedLetters.add(item.letter);
+          starCountEl.textContent = String(state.completedLetters.size);
+          renderLetterStrip();
+        }
+
+        // Trigger confetti, gentle victory chime, AND real human voice ("A for Apple!")
+        spawnConfetti();
+        playVictoryChime();
+        playHumanVoiceForCurrentLetter();
+
+        setTimeout(function () {
+          showCelebrationModal(item);
+        }, 550);
+      }
+
+      function showCelebrationModal(item) {
+        const namePart = state.childName ? state.childName + '! ' : '';
+        modalCongratsTag.textContent =
+          state.langMode === 'hi-en'
+            ? '🎉 शाबाश ' + namePart + 'बहुत बढ़िया! 🎉'
+            : '🎉 Great Job ' + namePart + '🎉';
+
+        modalLetter.textContent = item.letter;
+        modalEmoji.textContent = item.emoji;
+        modalWordEn.textContent = item.letter + ' for ' + item.en;
+        modalWordHi.textContent = item.letter + ' से ' + item.hi;
+
+        celebrationModal.classList.remove('hidden');
+        celebrationModal.classList.add('flex');
+        celebrationCard.classList.remove('animate-pop');
+        void celebrationCard.offsetWidth;
+        celebrationCard.classList.add('animate-pop');
+      }
+
+      function hideCelebrationModal() {
+        celebrationModal.classList.add('hidden');
+        celebrationModal.classList.remove('flex');
+      }
+
+      function updatePromptBanner() {
+        const item = ALPHABET_DATA[state.currentIndex];
+        promptEmoji.textContent = item.emoji;
+        if (state.langMode === 'hi-en') {
+          promptText.textContent = item.letter + ' for ' + item.en + ' — ' + item.hi;
+        } else {
+          promptText.textContent = item.letter + ' for ' + item.en;
+        }
+      }
+
+      function updateProgressUI() {
+        dotProgressText.textContent = state.activeDotIdx + ' / ' + state.checkpoints.length;
+      }
+
+      /**
+       * Loads a letter, resets tracing state, and silently pre-fetches its
+       * real human voice audio so it plays with ZERO delay upon completion.
+       */
+      function loadLetter(index) {
+        hideCelebrationModal();
+        try {
+          ttsAudioPlayer.pause();
+          ttsAudioPlayer.currentTime = 0;
+        } catch (e) {}
+
+        state.currentIndex = (index + ALPHABET_DATA.length) % ALPHABET_DATA.length;
+        state.isLetterComplete = false;
+        state.activeDotIdx = 0;
+        state.particles = [];
+        state.confetti = [];
+
+        updatePromptBanner();
+        buildScaledGeometry();
+        renderLetterStrip();
+
+        const activeBtn = letterStrip.querySelector('[data-idx="' + state.currentIndex + '"]');
+        if (activeBtn && activeBtn.scrollIntoView) {
+          activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+
+        // Silently pre-fetch & cache human voice for this letter
+        prefetchLetterAudio(state.currentIndex, state.langMode);
+      }
+
+      function renderLetterStrip() {
+        letterStrip.innerHTML = '';
+        ALPHABET_DATA.forEach(function (item, idx) {
+          const isCurrent = idx === state.currentIndex;
+          const isDone = state.completedLetters.has(item.letter);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-idx', String(idx));
+          btn.className = [
+            'relative shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl font-extrabold text-lg sm:text-xl flex items-center justify-center transition-transform cursor-pointer border-2',
+            isCurrent
+              ? 'bg-gradient-to-b from-pink-500 to-rose-600 text-white border-white shadow-md scale-105'
+              : isDone
+                ? 'bg-amber-100 text-amber-900 border-amber-300'
+                : 'bg-white text-sky-900 border-sky-200'
+          ].join(' ');
+          btn.textContent = item.letter;
+
+          if (isDone) {
+            const star = document.createElement('span');
+            star.className = 'absolute -top-1.5 -right-1.5 text-[11px] bg-white rounded-full w-5 h-5 flex items-center justify-center shadow-sm border border-amber-300';
+            star.textContent = '⭐';
+            btn.appendChild(star);
+          }
+
+          btn.addEventListener('click', function () {
+            loadLetter(idx);
+          });
+
+          letterStrip.appendChild(btn);
+        });
+      }
+
+      function resizeCanvas() {
+        try {
+          const rect = canvasWrapper.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          state.canvasW = Math.max(220, rect.width);
+          state.canvasH = Math.max(220, rect.height);
+
+          canvas.width = Math.round(state.canvasW * dpr);
+          canvas.height = Math.round(state.canvasH * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          buildScaledGeometry();
+        } catch (e) {}
+      }
+
+      /**
+       * ======================================================================
+       * 10. SHARE, PERSONALIZATION & 1-CLICK OFFLINE HTML DOWNLOAD
+       * ======================================================================
+       */
+      function setChildName(name) {
+        state.childName = (name || '').trim() || 'राशिवि';
+        headerChildName.textContent = '👶 ' + state.childName;
+        welcomeNameInput.value = state.childName;
+        shareNameInput.value = state.childName;
+        updateSharePreview();
+        try {
+          window.localStorage.setItem('alphabet_touch_child_name', state.childName);
+        } catch (e) {}
+      }
+
+      function buildShareMessage() {
+        const stars = state.completedLetters.size;
+        const item = ALPHABET_DATA[state.currentIndex];
+        const headline =
+          stars > 0
+            ? '⭐ ' + state.childName + ' ने Alphabet Touch & Learn Game में ' + stars + ' गोल्डन स्टार्स जीते (अक्षर ' + item.letter + ' — ' + item.letter + ' for ' + item.en + ' ' + item.emoji + ')!'
+            : '🌈 बच्चों के लिए मज़ेदार Alphabet Touch & Learn Game (A से Z) — टच करें, लिखें और रियल ह्यूमन वॉइस के साथ सीखें!';
+
+        const urlLine =
+          window.location && /^https?:\/\//i.test(window.location.href)
+            ? '\n🔗 गेम खेलें: ' + window.location.href
+            : '';
+
+        return headline + '\n\nआप भी अपने बच्चों के साथ यह रंगीन गेम खेलें! 🎉' + urlLine;
+      }
+
+      function updateSharePreview() {
+        sharePreviewText.textContent = buildShareMessage();
+      }
+
+      function openShareModal() {
+        updateSharePreview();
+        if (navigator.share) {
+          nativeShareBtn.classList.remove('hidden');
+        } else {
+          nativeShareBtn.classList.add('hidden');
+        }
+        shareModal.classList.remove('hidden');
+        shareModal.classList.add('flex');
+      }
+
+      function closeShareModal() {
+        shareModal.classList.add('hidden');
+        shareModal.classList.remove('flex');
+      }
+
+      function copyInviteMessage() {
+        const text = buildShareMessage();
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.left = '-9999px';
+          document.body.appendChild(area);
+          area.select();
+          area.setSelectionRange(0, text.length);
+          document.execCommand('copy');
+          document.body.removeChild(area);
+          playDotPop(4);
+          showToast('मैसेज कॉपी हो गया! ✅');
+        } catch (e) {
+          showToast('कॉपी करने में समस्या आई');
+        }
+      }
+
+      function downloadStandaloneGame() {
+        try {
+          const clone = document.documentElement.cloneNode(true);
+          const clonedOverlay = clone.querySelector('#welcomeOverlay');
+          if (clonedOverlay) clonedOverlay.style.display = '';
+          const clonedShare = clone.querySelector('#shareModal');
+          if (clonedShare) {
+            clonedShare.classList.add('hidden');
+            clonedShare.classList.remove('flex');
+          }
+          const clonedCel = clone.querySelector('#celebrationModal');
+          if (clonedCel) {
+            clonedCel.classList.add('hidden');
+            clonedCel.classList.remove('flex');
+          }
+
+          const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Alphabet_Touch_Learn_Game.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+          showToast('गेम फ़ाइल डाउनलोड हो गई! ⬇️');
+        } catch (e) {
+          showToast('डाउनलोड शुरू नहीं हो सका');
+        }
+      }
+
+      /**
+       * ======================================================================
+       * 11. EVENT LISTENERS
+       * ======================================================================
+       */
+
+      // Welcome Start Button: hides overlay & unlocks Web Audio + HTML5 Audio
+      startGameBtn.addEventListener('click', function () {
+        welcomeOverlay.style.display = 'none';
+        setChildName(welcomeNameInput.value);
+        resizeCanvas();
+        unlockAllAudio();
+        playDotPop(2);
+        // Pre-fetch current letter's human voice immediately
+        prefetchLetterAudio(state.currentIndex, state.langMode);
+      });
+
+      // Language Mode Toggle ('HI+EN' vs 'EN')
+      langToggleBtn.addEventListener('click', function () {
+        state.langMode = state.langMode === 'hi-en' ? 'en' : 'hi-en';
+        langLabel.textContent = state.langMode === 'hi-en' ? '🇮🇳 HI+EN' : '🇬🇧 EN';
+        updatePromptBanner();
+        prefetchLetterAudio(state.currentIndex, state.langMode);
+        showToast(state.langMode === 'hi-en' ? 'हिंदी + अंग्रेज़ी मोड चालू' : 'English Mode Active');
+      });
+
+      // Manual Listen / Replay buttons
+      topSpeakBtn.addEventListener('click', function () {
+        playHumanVoiceForCurrentLetter();
+      });
+
+      promptPill.addEventListener('click', function () {
+        playHumanVoiceForCurrentLetter();
+      });
+
+      topShareBtn.addEventListener('click', openShareModal);
+      headerNameBtn.addEventListener('click', openShareModal);
+      topSaveBtn.addEventListener('click', downloadStandaloneGame);
+
+      // Bottom navigation buttons
+      prevBtn.addEventListener('click', function () {
+        loadLetter(state.currentIndex - 1);
+      });
+
+      retryBtn.addEventListener('click', function () {
+        loadLetter(state.currentIndex);
+        playDotPop(0);
+      });
+
+      nextBtn.addEventListener('click', function () {
+        loadLetter(state.currentIndex + 1);
+      });
+
+      // Celebration modal buttons
+      modalSpeakBtn.addEventListener('click', function () {
+        playHumanVoiceForCurrentLetter();
+      });
+
+      modalNextBtn.addEventListener('click', function () {
+        loadLetter(state.currentIndex + 1);
+      });
+
+      closeCelebrationBtn.addEventListener('click', hideCelebrationModal);
+
+      // Share modal buttons
+      closeShareBtn.addEventListener('click', closeShareModal);
+
+      shareNameInput.addEventListener('input', function (e) {
+        setChildName(e.target.value);
+      });
+
+      whatsappShareBtn.addEventListener('click', function () {
+        const msg = encodeURIComponent(buildShareMessage());
+        window.open('https://wa.me/?text=' + msg, '_blank', 'noopener,noreferrer');
+      });
+
+      copyShareBtn.addEventListener('click', copyInviteMessage);
+      modalDownloadBtn.addEventListener('click', downloadStandaloneGame);
+
+      nativeShareBtn.addEventListener('click', function () {
+        try {
+          if (!navigator.share) return;
+          const data = { title: 'Alphabet Touch & Learn Game (A–Z)', text: buildShareMessage() };
+          if (window.location && /^https?:\/\//i.test(window.location.href)) {
+            data.url = window.location.href;
+          }
+          navigator.share(data).catch(function () {});
+        } catch (e) {}
+      });
+
+      // Keyboard arrows for PC
+      window.addEventListener('keydown', function (e) {
+        if (welcomeOverlay.style.display !== 'none') return;
+        if (!shareModal.classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight') loadLetter(state.currentIndex + 1);
+        if (e.key === 'ArrowLeft') loadLetter(state.currentIndex - 1);
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      // Boot on window load
+      function initGame() {
+        setChildName(state.childName);
+        resizeCanvas();
+        loadLetter(0);
+        requestAnimationFrame(renderCanvas);
+      }
+
+      if (document.readyState === 'complete') {
+        initGame();
+      } else {
+        window.addEventListener('load', initGame);
+      }
+    })();
+  </script>
+</body>
+</html>
